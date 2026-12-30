@@ -41,8 +41,8 @@ Use the supplied local fixtures and preserve the public API. Work in the challen
 
 ## Playground
 
-- Open Challenge in StackBlitz — pending publication. [Challenge files](challenge/)
-- Open Solution in StackBlitz — pending publication. [Solution files](solution/)
+- [Open the shared workspace](../../../README.md). Select this exercise in the preview.
+- Browse [challenge](challenge/) or [solution](solution/) files.
 - Run locally from [challenge](challenge/) or [solution](solution/) with `npm ci && npm start`.
 - Run with Docker from the repository root using `LAB=exercises/angular/06-components/challenge docker compose up --build`. Substitute solution to compare.
 

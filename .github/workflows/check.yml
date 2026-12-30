@@ -1,6 +1,16 @@
 name: Exercises
 on: [push, pull_request]
 jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
   validate:
     runs-on: ubuntu-latest
     strategy:

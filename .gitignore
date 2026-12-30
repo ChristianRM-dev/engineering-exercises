@@ -6,3 +6,4 @@ coverage/
 *.log
 .env
 tsconfig.federation.json
+src/catalog.generated.ts

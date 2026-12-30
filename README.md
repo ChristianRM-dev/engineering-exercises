@@ -2,6 +2,14 @@
 
 40 independent interview exercises for mid-level and senior frontend engineers. Start with the problem brief, set a timer and open only the challenge. Explain your trade-offs before checking the solution.
 
+## One workspace
+
+[Open all exercises in StackBlitz](https://stackblitz.com/github/ChristianRM-dev/engineering-exercises?file=exercises/angular/01-fetch-and-render/challenge/src/app.ts)
+
+Choose a topic and an exercise in the preview, then switch between Challenge and Solution. Open the source path shown above the preview in the editor. Changing exercises resets the running example. Starter previews may show only a heading until you implement the TODO.
+
+To run the same workspace locally, run `npm ci` and `npm start` at the repository root. Visit http://localhost:4200. The root build imports each original app on demand. The federation preview uses a local tile. For real network failures or federation configuration use the standalone projects.
+
 ## Run one project
 
 Use Node 24.21.0 LTS and npm. From the repository root run
@@ -136,4 +144,3 @@ Work through each row in order. Finish by discussing failure modes and how you w
 
 - Run `node scripts/validate.mjs` from the root for isolated installs, type checks, both builds and solution tests. Allow disk space for 80 installs. Append a category such as `rxjs` to limit execution. Use `node scripts/validate.mjs docs` for structural checks only.
 - Scaffold with `node scripts/new.mjs angular 11-example`. Fill in the brief, both projects, tests and index. See [authoring notes](docs/authoring.md).
-- StackBlitz links are pending publication. After publishing a public GitHub branch, run `node scripts/playgrounds.mjs` to check paths and write separate links. A generated link still needs a browser smoke test. Federation projects are local only.

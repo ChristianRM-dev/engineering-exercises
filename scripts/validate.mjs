@@ -22,8 +22,7 @@ for (const dir of globSync("exercises/*/*")) {
     !doc.includes("Exercise type — ") ||
     !doc.includes("Estimated time — ") ||
     !doc.includes("- [ ]") ||
-    !doc.includes("Open Challenge in StackBlitz") ||
-    !doc.includes("Open Solution in StackBlitz") ||
+    !doc.includes("Open the shared workspace") ||
     !index.includes("(" + dir + "/challenge/)") ||
     !index.includes("(" + dir + "/solution/)") ||
     !/^\d\d-/.test(slug) ||
