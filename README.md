@@ -4,7 +4,7 @@
 
 ## One workspace
 
-[Open all exercises in StackBlitz](https://stackblitz.com/github/ChristianRM-dev/engineering-exercises?file=exercises/angular/01-fetch-and-render/challenge/src/app.ts)
+[Open all exercises in StackBlitz](https://stackblitz.com/github/ChristianRM-dev/engineering-exercises/tree/stackblitz?file=exercises/angular/01-fetch-and-render/challenge/src/app.ts)
 
 Choose a topic and an exercise in the preview, then switch between Challenge and Solution. Open the source path shown above the preview in the editor. Changing exercises resets the running example. Starter previews may show only a heading until you implement the TODO.
 
