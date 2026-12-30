@@ -1,9 +1,7 @@
-# Authoring a lab
+# Adding an exercise
 
-Use the next unused numeric ID in a category. Keep the ID when changing its priority. Put the scenario in the exercise README, working fixtures and TODOs in the challenge, and reasoning in solution/README.md. Prefer a deterministic failure case over a network dependency. Keep both directories independently installable.
+Keep the next unused two-digit ID and the existing category. A component exercise exports a standalone class named Exercise from challenge.ts and solution.ts. Put any route-scoped dependencies in an exported providers array and nested routes in routes. Share src/styles.scss. Add a separate exercise.spec.ts that imports the solution. To check a candidate locally, temporarily switch that import to the challenge.
 
-The base template pins Angular 20.3.15, NgRx 20.1.0, TypeScript 5.9.3, RxJS 7.8.2 and Vitest 3.2.6. Angular runs zoneless. Tests use TestBed with jsdom and inline component templates. Check the [Angular compatibility matrix](https://angular.dev/reference/versions) and npm peer requirements before upgrading. Keep npm lockfiles in sync. The federation template supplies an alternate dependency set for two-server projects.
+For language exercises export demo from each file. The shared runner displays its return value. For testing exercises use example.ts, challenge.spec.ts and solution.spec.ts.
 
-For [StackBlitz GitHub imports](https://developer.stackblitz.com/guides/integration/open-from-github), open the single root link from the README in a clean browser. Confirm the imported root contains package.json, npm start launches and the initial interaction works without credentials. Check WebContainer support for the dependency versions before advertising compatibility.
-
-After publishing main, run `node scripts/stackblitz.mjs` to publish a compact snapshot from HEAD. The stackblitz branch includes the original source directories, exercise briefs and one root installation. Use main for standalone installs, tests and Docker.
+Include an English README with the same sections as the first exercise. Put the solution reasoning in a comment in the solution file. Add a catalog row to the root README using the existing column order. The catalog script generates static import paths for Angular at startup. Restart after adding files or editing the briefs. Run npm run validate before publishing.

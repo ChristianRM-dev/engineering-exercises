@@ -28,7 +28,7 @@ Assert Loading before flush, Ada after success and Offline on HTTP 503. Verify n
 
 ## Constraints
 
-Use the supplied local fixtures and preserve the public API. Work in the challenge directory.
+Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
 
 ## Acceptance Criteria
 
@@ -41,10 +41,7 @@ Use the supplied local fixtures and preserve the public API. Work in the challen
 
 ## Playground
 
-- [Open the shared workspace](../../../README.md). Select this exercise in the preview.
-- Browse [challenge](challenge/) or [solution](solution/) files.
-- Run locally from [challenge](challenge/) or [solution](solution/) with `npm ci && npm start`.
-- Run with Docker from the repository root using `LAB=exercises/testing/01-directory/challenge docker compose up --build`. Substitute solution to compare.
+From the repository root run `npm start` and select testing-01. Edit [challenge](challenge.spec.ts) or compare the [solution](solution.spec.ts). Run `npm test -- 01-directory` for the solution tests.
 
 ## Follow-up Interview Questions
 

@@ -8,26 +8,26 @@ for (const [, id, title, path, category] of read("README.md").matchAll(
     .split("## Requirements")[1]
     .split("## Expected Behavior")[0]
     .trim()
-    .replace(/^- /gm, "")
-    .replaceAll("`", "");
-  const file =
-    { javascript: "work.js", typescript: "work.ts", testing: "app.spec.ts" }[
-      category
-    ] ?? "app.ts";
-  const loader = (side) => `()=>import('../${path}${side}/src/app')`;
-  const tile = (side) => `()=>import('../${path}${side}/src/tile')`;
-  const tiles =
-    category === "micro-frontends"
-      ? `,tiles:{challenge:${tile("challenge")},solution:${tile("solution")}}`
-      : "";
+    .replace(/^- /gm, "");
+  const suffix =
+    category === "javascript"
+      ? ".js"
+      : category === "testing"
+        ? ".spec.ts"
+        : ".ts";
+  const loader = (side) => {
+    const name = category === "testing" ? "example" : side;
+    const file = path + name + (suffix === ".js" ? ".js" : "");
+    return `${side}:()=>import('../${file}')`;
+  };
   entries.push(
-    `{...${JSON.stringify({ id, title, path, category, file, brief })},challenge:${loader("challenge")},solution:${loader("solution")}${tiles}}`,
+    `{...${JSON.stringify({ id, title, path, category, suffix, brief })},${loader("challenge")},${loader("solution")}}`,
   );
 }
 if (entries.length < 40) throw Error("Incomplete exercise catalog");
 writeFileSync(
   "src/catalog.generated.ts",
-  "// Generated from the README index by scripts/catalog.mjs.\nexport const catalog = [\n" +
+  '// Generated from README files by scripts/catalog.mjs.\nimport type {Entry} from "./entry";\nexport const catalog: Entry[] = [\n' +
     entries.join(",\n") +
     "\n]\n",
 );

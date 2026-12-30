@@ -6,7 +6,8 @@
     "start": "node scripts/catalog.mjs && ng serve",
     "build": "node scripts/catalog.mjs && ng build",
     "check": "node scripts/catalog.mjs && tsc --noEmit",
-    "test": "node scripts/validate.mjs docs"
+    "test": "node scripts/catalog.mjs && vitest run",
+    "validate": "node scripts/validate.mjs && npm run check && npm run build && npm test"
   },
   "dependencies": {
     "rxjs": "7.8.2",

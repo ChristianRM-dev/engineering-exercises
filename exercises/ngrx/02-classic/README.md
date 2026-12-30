@@ -28,7 +28,7 @@ Open twice and resolve three times. Count stops at zero.
 
 ## Constraints
 
-Use the supplied local fixtures and preserve the public API. Work in the challenge directory.
+Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
 
 ## Acceptance Criteria
 
@@ -41,10 +41,7 @@ Use the supplied local fixtures and preserve the public API. Work in the challen
 
 ## Playground
 
-- [Open the shared workspace](../../../README.md). Select this exercise in the preview.
-- Browse [challenge](challenge/) or [solution](solution/) files.
-- Run locally from [challenge](challenge/) or [solution](solution/) with `npm ci && npm start`.
-- Run with Docker from the repository root using `LAB=exercises/ngrx/02-classic/challenge docker compose up --build`. Substitute solution to compare.
+From the repository root run `npm start` and select ngrx-02. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 02-classic` for the solution tests.
 
 ## Follow-up Interview Questions
 

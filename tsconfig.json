@@ -8,29 +8,14 @@
     "skipLibCheck": true,
     "allowJs": true,
     "types": [],
-    "useDefineForClassFields": false,
-    "paths": {
-      "@angular-architects/native-federation": [
-        "./src/local-remote.ts"
-      ],
-      "@angular/*": [
-        "./node_modules/@angular/*"
-      ],
-      "rxjs": [
-        "./node_modules/rxjs"
-      ],
-      "rxjs/*": [
-        "./node_modules/rxjs/*"
-      ],
-      "@ngrx/*": [
-        "./node_modules/@ngrx/*"
-      ]
-    }
+    "useDefineForClassFields": false
   },
   "angularCompilerOptions": {
     "strictTemplates": true
   },
   "include": [
-    "src/**/*"
+    "src/**/*.ts",
+    "exercises/**/*.ts",
+    "exercises/**/*.js"
   ]
 }

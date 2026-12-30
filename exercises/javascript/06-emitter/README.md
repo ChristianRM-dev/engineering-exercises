@@ -28,7 +28,7 @@ Two subscriptions to the same callback receive two calls. Removing one leaves th
 
 ## Constraints
 
-Use the supplied local fixtures and preserve the public API. Work in the challenge directory.
+Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
 
 ## Acceptance Criteria
 
@@ -41,10 +41,7 @@ Use the supplied local fixtures and preserve the public API. Work in the challen
 
 ## Playground
 
-- [Open the shared workspace](../../../README.md). Select this exercise in the preview.
-- Browse [challenge](challenge/) or [solution](solution/) files.
-- Run locally from [challenge](challenge/) or [solution](solution/) with `npm ci && npm start`.
-- Run with Docker from the repository root using `LAB=exercises/javascript/06-emitter/challenge docker compose up --build`. Substitute solution to compare.
+From the repository root run `npm start` and select javascript-06. Edit [challenge](challenge.js) or compare the [solution](solution.js). Run `npm test -- 06-emitter` for the solution tests.
 
 ## Follow-up Interview Questions
 

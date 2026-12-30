@@ -1,3 +1,3 @@
-Keep projects independent and in English. Preserve IDs. Use deterministic fixtures.
-Keep reasoning inside solutions. Run node scripts/validate.mjs before publishing.
-Never publish without approval.
+Use one Angular application and one shared stylesheet. Keep code and briefs in English.
+Preserve IDs and use deterministic fixtures. Keep reasoning in solution files.
+Run npm run validate before publishing. Never publish without approval.
