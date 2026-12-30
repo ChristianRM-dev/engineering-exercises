@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Engineering exercises</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <nav aria-label="Practice">
+      <label>Topic<select id="category"></select></label>
+      <label>Exercise<select id="exercise"></select></label>
+      <div><a id="challenge">Challenge</a><a id="solution">Solution</a></div>
+    </nav>
+    <p id="brief"></p>
+    <code id="source"></code>
+    <p id="note" hidden>
+      Local tile preview. Run the standalone project to test remote loading and
+      network failures.
+    </p>
+    <hr />
+    <main><lab-root>Loading exercise…</lab-root></main>
+  </body>
+</html>
