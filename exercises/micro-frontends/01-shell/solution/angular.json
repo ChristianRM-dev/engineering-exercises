@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "cli": { "analytics": false },
+  "projects": {
+    "remote": {
+      "root": "remote",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "architect": {
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/remote.ts",
+            "index": "src/index.html",
+            "tsConfig": "remote/tsconfig.json",
+            "polyfills": ["es-module-shims"],
+            "styles": ["src/styles.scss"],
+            "outputPath": "dist/remote",
+            "optimization": true
+          }
+        },
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": { "target": "remote:esbuild" }
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "remote:esbuild",
+            "host": "0.0.0.0",
+            "port": 4201,
+            "poll": 750
+          }
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "remote:serve-original",
+            "dev": true,
+            "port": 4201,
+            "open": false
+          }
+        }
+      }
+    },
+    "shell": {
+      "root": "shell",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "architect": {
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "tsConfig": "shell/tsconfig.json",
+            "polyfills": ["es-module-shims"],
+            "styles": ["src/styles.scss"],
+            "outputPath": "dist/shell",
+            "optimization": true
+          }
+        },
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": { "target": "shell:esbuild" }
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "shell:esbuild",
+            "host": "0.0.0.0",
+            "port": 4200,
+            "poll": 750
+          }
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "shell:serve-original",
+            "dev": true,
+            "port": 4200,
+            "open": false
+          }
+        }
+      }
+    }
+  }
+}

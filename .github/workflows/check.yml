@@ -1,0 +1,17 @@
+name: Exercises
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        category: [angular, signals, rxjs, ngrx, javascript, typescript, testing, micro-frontends]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/validate.mjs ${{ matrix.category }}
+      - if: matrix.category == 'angular'
+        run: docker compose config -q && docker compose run --build --rm lab npm test

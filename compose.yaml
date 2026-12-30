@@ -1,0 +1,15 @@
+services:
+  lab:
+    build: .
+    volumes:
+      - ./${LAB:-templates/app}:/lab
+      - dependencies:/lab/node_modules
+      - cache:/lab/.angular
+    ports:
+      - "127.0.0.1:4200:4200"
+      - "127.0.0.1:4201:4201"
+    entrypoint: ["sh","-ec","npm ci --no-audit && exec \"$@\"","lab"]
+    command: ["npm","start","--","--host","0.0.0.0","--poll","750"]
+volumes:
+  dependencies:
+  cache:

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.angular/
+.DS_Store
+coverage/
+*.log
+.env
+tsconfig.federation.json
