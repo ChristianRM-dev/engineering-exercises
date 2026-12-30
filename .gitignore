@@ -7,3 +7,5 @@ coverage/
 .env
 tsconfig.federation.json
 src/catalog.generated.ts
+
+/Open-StackBlitz.html

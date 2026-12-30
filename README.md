@@ -4,7 +4,9 @@
 
 ## One workspace
 
-[Open all exercises in StackBlitz](https://stackblitz.com/github/ChristianRM-dev/engineering-exercises/tree/stackblitz?file=exercises/angular/01-fetch-and-render/challenge/src/app.ts)
+For a direct import, run `node scripts/open-stackblitz.mjs` in a local clone, open `Open-StackBlitz.html` and click the button. This sends a snapshot of the exercise source to StackBlitz. Fork it to save edits.
+
+[Try the GitHub importer](https://stackblitz.com/github/ChristianRM-dev/engineering-exercises/tree/stackblitz?file=exercises/angular/01-fetch-and-render/challenge/src/app.ts)
 
 Choose a topic and an exercise in the preview, then switch between Challenge and Solution. Open the source path shown above the preview in the editor. Changing exercises resets the running example. Starter previews may show only a heading until you implement the TODO.
 
