@@ -1,0 +1,7 @@
+<h1>Filter inventory</h1>
+<input #q placeholder="Search" (input)="query.set(q.value)" /><label
+  ><input type="checkbox" #c (change)="stock.set(c.checked)" />Stock only</label
+>
+@for (x of rows(); track x.name) {
+<p>{{ x.name }} · {{ x.price }}</p>
+}

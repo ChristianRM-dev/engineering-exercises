@@ -13,35 +13,18 @@ A shared team panel must recover from outages.
 - Exercise type — Implementation
 - Estimated time — Advanced (30–45 min)
 
-## Challenge
+## Review
 
-Handle load actions with an effect and dispatch success or failure for /names.json.
-
-## Requirements
-
-- Handle load actions with an effect and dispatch success or failure for /names.json.
+- Handle load actions with an effect and dispatch success or failure for /api/ngrx-03/users.
 - Show Loading immediately, Offline on failure and Ada after a successful retry.
 
-## Expected Behavior
+## Files
 
-Show Loading immediately, Offline on failure and Ada after a successful retry.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Handle load actions with an effect and dispatch success or failure for /names.json.
-- [ ] Show Loading immediately, Offline on failure and Ada after a successful retry.
-
-## Hints
-
-1. Trace the action stream after the first failed request.
-
-## Playground
-
-From the repository root run `npm start` and select ngrx-03. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 03-effects` for the solution tests.
+- [Implementation](effects.ts)
+- [Tests](exercise.spec.ts)
+- [Template](effects.html)
+- [Styles](effects.css)
+- [Service](services/directory.service.ts)
 
 ## Follow-up Interview Questions
 

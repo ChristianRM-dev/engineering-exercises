@@ -17,7 +17,7 @@ for (const file of briefs) {
     !doc.includes("Category — " + cat) ||
     !/Priority — P[012]/.test(doc) ||
     !/Difficulty — (Easy|Medium|Hard)/.test(doc) ||
-    !doc.includes("- [ ]") ||
+    !doc.includes("## Review") ||
     doc.includes("TODO")
   )
     throw Error(file);
@@ -25,22 +25,25 @@ for (const file of briefs) {
   for (const heading of [
     "Overview",
     "Metadata",
-    "Challenge",
-    "Requirements",
-    "Expected Behavior",
-    "Constraints",
-    "Acceptance Criteria",
-    "Hints",
-    "Playground",
+    "Files",
     "Follow-up Interview Questions",
   ])
     if (!doc.includes("## " + heading))
       throw Error(file + " missing " + heading);
-  const ext =
-    cat === "testing" ? ".spec.ts" : cat === "javascript" ? ".js" : ".ts";
-  for (const side of ["challenge", "solution"])
-    if (!index.includes("(" + dir + "/" + side + ext + ")"))
-      throw Error("Missing link for " + dir + "/" + side);
+  const implementation = doc.match(/\[Implementation\]\(([^)]+)\)/)?.[1];
+  for (const name of [implementation, "exercise.spec.ts"])
+    if (!name || !index.includes("(" + dir + "/" + name + ")"))
+      throw Error("Missing link for " + dir + "/" + name);
+  for (const source of globSync(dir + "/*.ts")) {
+    const code = read(source);
+    if (
+      code.includes("@Component(") &&
+      (!code.includes("templateUrl:") ||
+        !code.includes("styleUrl:") ||
+        /standalone\s*:/.test(code))
+    )
+      throw Error(source);
+  }
   if (!globSync(dir + "/*.spec.ts").length)
     throw Error("Missing tests for " + id);
 }

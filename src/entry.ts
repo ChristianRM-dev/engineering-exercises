@@ -4,17 +4,15 @@ import type { Routes } from "@angular/router";
 export type Example = { demo: () => unknown };
 type ComponentExercise = {
   Exercise: Type<unknown>;
-  providers?: (Provider | EnvironmentProviders)[];
+  routeProviders?: (Provider | EnvironmentProviders)[];
   routes?: Routes;
 };
 type Loader = () => Promise<ComponentExercise | Example>;
 export interface Entry {
   id: string;
   title: string;
-  path: string;
+  file: string;
   category: string;
-  suffix: string;
   brief: string;
-  challenge: Loader;
-  solution: Loader;
+  load: Loader;
 }

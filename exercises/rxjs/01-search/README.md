@@ -13,35 +13,17 @@ Fast typing produces obsolete results.
 - Exercise type — Implementation
 - Estimated time — Standard (15–25 min)
 
-## Challenge
-
-Trim and deduplicate terms, wait 250 ms and cancel stale requests.
-
-## Requirements
+## Review
 
 - Trim and deduplicate terms, wait 250 ms and cancel stale requests.
 - A burst of a then ad produces only AD. Clearing returns an empty string.
 
-## Expected Behavior
+## Files
 
-A burst of a then ad produces only AD. Clearing returns an empty string.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Trim and deduplicate terms, wait 250 ms and cancel stale requests.
-- [ ] A burst of a then ad produces only AD. Clearing returns an empty string.
-
-## Hints
-
-1. Sketch input times and response times on separate lines.
-
-## Playground
-
-From the repository root run `npm start` and select rxjs-01. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 01-search` for the solution tests.
+- [Implementation](search.ts)
+- [Tests](exercise.spec.ts)
+- [Template](search.html)
+- [Styles](search.css)
 
 ## Follow-up Interview Questions
 

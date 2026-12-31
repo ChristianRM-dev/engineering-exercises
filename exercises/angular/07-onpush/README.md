@@ -13,35 +13,17 @@ A task badge stays stale after approval.
 - Exercise type — Debugging
 - Estimated time — Quick (5–10 min)
 
-## Challenge
-
-Keep OnPush and repair the parent update without manual change detection.
-
-## Requirements
+## Review
 
 - Keep OnPush and repair the parent update without manual change detection.
 - Click Approve once. The child changes from Draft to Approved and the old object stays unchanged.
 
-## Expected Behavior
+## Files
 
-Click Approve once. The child changes from Draft to Approved and the old object stays unchanged.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Keep OnPush and repair the parent update without manual change detection.
-- [ ] Click Approve once. The child changes from Draft to Approved and the old object stays unchanged.
-
-## Hints
-
-1. Compare the input before and after the click by identity.
-
-## Playground
-
-From the repository root run `npm start` and select angular-07. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 07-onpush` for the solution tests.
+- [Implementation](onpush.ts)
+- [Tests](exercise.spec.ts)
+- [Template](onpush.html)
+- [Styles](onpush.css)
 
 ## Follow-up Interview Questions
 

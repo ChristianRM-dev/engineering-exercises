@@ -1,11 +1,13 @@
 {
   "version": 1,
-  "cli": { "analytics": false },
+  "cli": {
+    "analytics": false
+  },
   "projects": {
     "lab": {
       "projectType": "application",
       "root": "",
-      "sourceRoot": "src",
+      "sourceRoot": ".",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -13,15 +15,32 @@
             "browser": "src/main.ts",
             "index": "src/index.html",
             "tsConfig": "tsconfig.app.json",
-            "styles": ["src/styles.scss"],
-            "assets": [{ "glob": "**/*", "input": "public" }],
+            "styles": [
+              "src/styles.css"
+            ],
             "optimization": false,
             "outputPath": "dist/lab"
           }
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": { "buildTarget": "lab:build" }
+          "options": {
+            "buildTarget": "lab:build",
+            "proxyConfig": "proxy.conf.json"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "runner": "vitest",
+            "buildTarget": "lab:build",
+            "tsConfig": "tsconfig.json",
+            "providersFile": "src/test-providers.ts",
+            "include": [
+              "src/**/*.spec.ts",
+              "exercises/**/*.spec.ts"
+            ]
+          }
         }
       }
     }

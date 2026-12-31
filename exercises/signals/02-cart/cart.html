@@ -1,0 +1,7 @@
+<h1>Cart totals</h1>
+@for (x of lines(); track x.name) {
+<p>
+  {{ x.name }} × {{ x.qty }}<button (click)="change(x.name, -1)">−</button
+  ><button (click)="change(x.name, 1)">+</button>
+</p>
+} {{ count() }} items · {{ total() }} cents

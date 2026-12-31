@@ -13,35 +13,18 @@ Support needs a directory on page load.
 - Exercise type — Implementation
 - Estimated time — Quick (5–10 min)
 
-## Challenge
+## Review
 
-Request /users.json once with HttpClient and render names keyed by ID.
-
-## Requirements
-
-- Request /users.json once with HttpClient and render names keyed by ID.
+- Request /api/angular-01/users once with HttpClient and render names keyed by ID.
 - Ada appears before Lin. An empty response leaves no rows.
 
-## Expected Behavior
+## Files
 
-Ada appears before Lin. An empty response leaves no rows.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Request /users.json once with HttpClient and render names keyed by ID.
-- [ ] Ada appears before Lin. An empty response leaves no rows.
-
-## Hints
-
-1. Inspect the JSON array before choosing the response type.
-
-## Playground
-
-From the repository root run `npm start` and select angular-01. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 01-fetch-and-render` for the solution tests.
+- [Implementation](fetch-and-render.ts)
+- [Tests](exercise.spec.ts)
+- [Template](fetch-and-render.html)
+- [Styles](fetch-and-render.css)
+- [Service](services/directory.service.ts)
 
 ## Follow-up Interview Questions
 

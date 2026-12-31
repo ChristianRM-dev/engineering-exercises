@@ -1,11 +1,11 @@
-import { provideStore } from "@ngrx/store";
-import { it, expect } from "vitest";
 import { TestBed } from "@angular/core/testing";
 import { Router, provideRouter } from "@angular/router";
+import { provideStore } from "@ngrx/store";
+import { expect, it } from "vitest";
 import { App } from "./app";
 import { routes } from "./routes";
 
-it("keeps the same navigation while switching exercise and view", async () => {
+it("keeps the same navigation while switching exercises", async () => {
   TestBed.configureTestingModule({
     providers: [provideStore(), provideRouter(routes)],
   });
@@ -15,20 +15,20 @@ it("keeps the same navigation while switching exercise and view", async () => {
   const root = fixture.nativeElement;
   const nav = root.querySelector("nav");
   for (const url of [
-    "/signals-01/challenge",
-    "/signals-01/solution",
-    "/ngrx-02/solution",
-    "/ngrx-03/challenge",
-    "/ngrx-03/solution",
-    "/ngrx-04/solution",
-    "/typescript-02/solution",
-    "/angular-09/solution/home",
+    "/signals-01",
+    "/ngrx-02",
+    "/ngrx-03",
+    "/ngrx-04",
+    "/typescript-02",
+    "/angular-09/home",
   ]) {
     await router.navigateByUrl(url);
     fixture.detectChanges();
     expect(root.querySelector("nav")).toBe(nav);
     expect(root.querySelector("main h1")).toBeTruthy();
     expect(root.querySelector("#exercise").value).toBe(url.split("/")[1]);
-    expect(root.querySelector("code").textContent).toContain(url.split("/")[2]);
+    expect(root.querySelector("code").textContent).toContain(
+      url.split("/")[1].slice(-2) + "-",
+    );
   }
 });

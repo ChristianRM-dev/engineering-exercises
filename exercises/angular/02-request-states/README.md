@@ -13,35 +13,18 @@ Operators need to distinguish an outage from an empty team.
 - Exercise type — Implementation
 - Estimated time — Standard (15–25 min)
 
-## Challenge
-
-Show loading at startup and allow retry after failure.
-
-## Requirements
+## Review
 
 - Show loading at startup and allow retry after failure.
 - Render names on success, No users for [] and Retry on HTTP errors.
 
-## Expected Behavior
+## Files
 
-Render names on success, No users for [] and Retry on HTTP errors.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Show loading at startup and allow retry after failure.
-- [ ] Render names on success, No users for [] and Retry on HTTP errors.
-
-## Hints
-
-1. Draw the possible transitions from loading before editing the template.
-
-## Playground
-
-From the repository root run `npm start` and select angular-02. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 02-request-states` for the solution tests.
+- [Implementation](request-states.ts)
+- [Tests](exercise.spec.ts)
+- [Template](request-states.html)
+- [Styles](request-states.css)
+- [Service](services/directory.service.ts)
 
 ## Follow-up Interview Questions
 

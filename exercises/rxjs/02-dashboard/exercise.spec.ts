@@ -1,6 +1,6 @@
-import { it, expect } from "vitest";
 import { TestBed } from "@angular/core/testing";
-import { Exercise } from "./solution";
+import { expect, it } from "vitest";
+import { Exercise } from "./dashboard";
 
 import { firstValueFrom, of, Subject } from "rxjs";
 

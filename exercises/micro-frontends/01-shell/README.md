@@ -13,35 +13,17 @@ The dashboard deploys inventory independently.
 - Exercise type — Architecture
 - Estimated time — Advanced (30–45 min)
 
-## Challenge
-
-Load the Tile export from tile.ts on demand and display it in the shell.
-
-## Requirements
+## Review
 
 - Load the Tile export from tile.ts on demand and display it in the shell.
 - The shell renders Inventory after the tile loads.
 
-## Expected Behavior
+## Files
 
-The shell renders Inventory after the tile loads.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Load the Tile export from tile.ts on demand and display it in the shell.
-- [ ] The shell renders Inventory after the tile loads.
-
-## Hints
-
-1. Check the module export before debugging the shell.
-
-## Playground
-
-From the repository root run `npm start` and select micro-frontends-01. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 01-shell` for the solution tests.
+- [Implementation](shell.ts)
+- [Tests](exercise.spec.ts)
+- [Template](shell.html)
+- [Styles](shell.css)
 
 ## Follow-up Interview Questions
 

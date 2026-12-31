@@ -13,35 +13,17 @@ Support tracks unresolved tickets globally.
 - Exercise type — Implementation
 - Estimated time — Standard (15–25 min)
 
-## Challenge
-
-Define open and resolve actions, a pure reducer and a memoized count selector.
-
-## Requirements
+## Review
 
 - Define open and resolve actions, a pure reducer and a memoized count selector.
 - Open twice and resolve three times. Count stops at zero.
 
-## Expected Behavior
+## Files
 
-Open twice and resolve three times. Count stops at zero.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Define open and resolve actions, a pure reducer and a memoized count selector.
-- [ ] Open twice and resolve three times. Count stops at zero.
-
-## Hints
-
-1. Trace one action from the button to the rendered count.
-
-## Playground
-
-From the repository root run `npm start` and select ngrx-02. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 02-classic` for the solution tests.
+- [Implementation](classic.ts)
+- [Tests](exercise.spec.ts)
+- [Template](classic.html)
+- [Styles](classic.css)
 
 ## Follow-up Interview Questions
 

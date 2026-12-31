@@ -1,8 +1,6 @@
-import { it, expect, vi } from "vitest";
 import { TestBed } from "@angular/core/testing";
-import { Exercise } from "./solution";
-
-import { of } from "rxjs";
+import { expect, it, vi } from "vitest";
+import { Exercise } from "./concurrency";
 
 it("Choose a flattening operator", async () => {
   const fixture = TestBed.createComponent(Exercise);

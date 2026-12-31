@@ -1,5 +1,5 @@
-import { it, expect, vi } from "vitest";
-import * as work from "./solution.js";
+import { expect, it, vi } from "vitest";
+import * as work from "./debounce.js";
 it("Debounce autosave", async () => {
   vi.useFakeTimers();
   const fn = vi.fn();

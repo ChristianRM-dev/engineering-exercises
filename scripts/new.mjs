@@ -12,51 +12,60 @@ if (globSync("exercises/" + category + "/" + slug.slice(0, 2) + "-*").length)
   throw Error("ID already in use");
 const dir = "exercises/" + category + "/" + slug;
 mkdirSync(dir);
-for (const side of ["challenge", "solution"])
-  writeFileSync(
-    dir + "/" + side + ".ts",
-    `import {Component} from '@angular/core'
+const name = slug.slice(3);
+const write = (file, text) =>
+  writeFileSync(dir + "/" + file, text.trim() + "\n");
+write(
+  name + ".ts",
+  `import {Component} from '@angular/core'
 
-@Component({selector:'${id}-${side}',template:'<h1>${slug}</h1>'})
-export class Exercise {
-  // TODO Implement the ${side}.
-}
-`,
-  );
-writeFileSync(
-  dir + "/exercise.spec.ts",
-  `import {it,expect} from 'vitest'
-import {TestBed} from '@angular/core/testing'
-import {Exercise} from './solution'
-it('renders the exercise',()=>{const fixture=TestBed.createComponent(Exercise);fixture.detectChanges();expect(fixture.nativeElement.querySelector('h1')).toBeTruthy()})
-`,
+@Component({
+  selector:'${id}-review',
+  templateUrl:'./${name}.html',
+  styleUrl:'./${name}.css'
+})
+export class Exercise {}`,
 );
-writeFileSync(
-  dir + "/README.md",
-  "# " +
-    slug +
-    "\n\n" +
-    [
-      "Overview",
-      "Metadata",
-      "Challenge",
-      "Requirements",
-      "Expected Behavior",
-      "Constraints",
-      "Acceptance Criteria",
-      "Hints",
-      "Playground",
-      "Follow-up Interview Questions",
-    ]
-      .map(
-        (h) =>
-          "## " +
-          h +
-          "\n\n" +
-          (h === "Metadata"
-            ? "- ID — " + id + "\n- Category — " + category + "\n"
-            : "") +
-          "TODO\n",
-      )
-      .join("\n"),
+write(name + ".html", `<h1>${name}</h1>`);
+write(name + ".css", ":host { display: block; }");
+write(
+  "exercise.spec.ts",
+  `import {TestBed} from '@angular/core/testing'
+import {it,expect} from 'vitest'
+import {Exercise} from './${name}'
+it('renders the title',()=>{
+ const fixture=TestBed.createComponent(Exercise)
+ fixture.detectChanges()
+ expect(fixture.nativeElement.textContent).toContain('${name}')
+})`,
+);
+write(
+  "README.md",
+  `# ${name}
+
+## Overview
+
+TODO
+
+## Metadata
+
+- Category — ${category}
+- ID — ${id}
+- Priority — P1
+- Difficulty — Medium
+
+## Review
+
+TODO
+
+## Files
+
+- [Implementation](${name}.ts)
+- [Template](${name}.html)
+- [Styles](${name}.css)
+- [Tests](exercise.spec.ts)
+
+## Follow-up Interview Questions
+
+TODO`,
 );

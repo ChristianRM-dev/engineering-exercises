@@ -13,35 +13,17 @@ A review form needs a reusable score input.
 - Exercise type — Implementation
 - Estimated time — Advanced (30–45 min)
 
-## Challenge
-
-Implement ControlValueAccessor including programmatic writes, touched and disabled state.
-
-## Requirements
+## Review
 
 - Implement ControlValueAccessor including programmatic writes, touched and disabled state.
 - Start at 2. A click emits 3, blur marks touched and disabled clicks do nothing.
 
-## Expected Behavior
+## Files
 
-Start at 2. A click emits 3, blur marks touched and disabled clicks do nothing.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Implement ControlValueAccessor including programmatic writes, touched and disabled state.
-- [ ] Start at 2. A click emits 3, blur marks touched and disabled clicks do nothing.
-
-## Hints
-
-1. Separate model writes from user interactions in your event trace.
-
-## Playground
-
-From the repository root run `npm start` and select angular-10. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 10-control` for the solution tests.
+- [Implementation](control.ts)
+- [Tests](exercise.spec.ts)
+- [Template](control.html)
+- [Styles](control.css)
 
 ## Follow-up Interview Questions
 

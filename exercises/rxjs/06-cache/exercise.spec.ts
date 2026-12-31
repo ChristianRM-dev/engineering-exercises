@@ -1,14 +1,14 @@
-import { it } from "vitest";
 import { TestBed } from "@angular/core/testing";
-import { Exercise, providers } from "./solution";
+import { it } from "vitest";
+import { Exercise } from "./cache";
 
 import {
-  provideHttpClientTesting,
   HttpTestingController,
+  provideHttpClientTesting,
 } from "@angular/common/http/testing";
 it("Share directory requests", async () => {
   TestBed.configureTestingModule({
-    providers: [...providers, provideHttpClientTesting()],
+    providers: [provideHttpClientTesting()],
   });
   const fixture = TestBed.createComponent(Exercise);
   const app = fixture.componentInstance;
@@ -16,9 +16,9 @@ it("Share directory requests", async () => {
   const http = TestBed.inject(HttpTestingController);
   app.load();
   app.load();
-  http.expectOne("/users.json").flush([]);
+  http.expectOne("/api/rxjs-06/users").flush([]);
   app.load();
-  http.expectNone("/users.json");
+  http.expectNone("/api/rxjs-06/users");
   app.refresh();
-  http.expectOne("/users.json").flush([]);
+  http.expectOne("/api/rxjs-06/users").flush([]);
 });

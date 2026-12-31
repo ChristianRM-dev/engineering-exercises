@@ -1,0 +1,4 @@
+<h1>Dashboard</h1>
+<ng-container *ngComponentOutlet="tile()" />{{ sku() }} @if (failed()) {
+Unavailable <button (click)="load()">Retry</button>
+}

@@ -13,35 +13,17 @@ A dispatch panel shows a stale count.
 - Exercise type — Debugging
 - Estimated time — Standard (15–25 min)
 
-## Challenge
-
-Remove redundant synchronization effects and correct in-place signal updates.
-
-## Requirements
+## Review
 
 - Remove redundant synchronization effects and correct in-place signal updates.
 - Two additions show 2 immediately and leave the original array empty.
 
-## Expected Behavior
+## Files
 
-Two additions show 2 immediately and leave the original array empty.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Remove redundant synchronization effects and correct in-place signal updates.
-- [ ] Two additions show 2 immediately and leave the original array empty.
-
-## Hints
-
-1. Compare the array reference before and after the first click.
-
-## Playground
-
-From the repository root run `npm start` and select signals-04. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 04-stale` for the solution tests.
+- [Implementation](stale.ts)
+- [Tests](exercise.spec.ts)
+- [Template](stale.html)
+- [Styles](stale.css)
 
 ## Follow-up Interview Questions
 

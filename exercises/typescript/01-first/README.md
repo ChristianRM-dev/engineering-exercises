@@ -13,35 +13,15 @@ A dashboard needs the first matching row.
 - Exercise type — Implementation
 - Estimated time — Quick (5–10 min)
 
-## Challenge
-
-Implement first for readonly arrays with an inferred predicate type.
-
-## Requirements
+## Review
 
 - Implement first for readonly arrays with an inferred predicate type.
 - Return the first match or undefined for empty and unmatched inputs.
 
-## Expected Behavior
+## Files
 
-Return the first match or undefined for empty and unmatched inputs.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Implement first for readonly arrays with an inferred predicate type.
-- [ ] Return the first match or undefined for empty and unmatched inputs.
-
-## Hints
-
-1. Check what TypeScript infers inside the predicate.
-
-## Playground
-
-From the repository root run `npm start` and select typescript-01. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 01-first` for the solution tests.
+- [Implementation](first.ts)
+- [Tests](exercise.spec.ts)
 
 ## Follow-up Interview Questions
 

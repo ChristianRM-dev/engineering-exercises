@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem;
+}
+label {
+  min-width: 0;
+}
+nav select {
+  display: block;
+  margin: 0;
+  max-width: 100%;
+}
+code {
+  overflow-wrap: anywhere;
+}
+#brief {
+  white-space: pre-line;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #ccd6db;
+  margin: 1.4rem 0;
+}

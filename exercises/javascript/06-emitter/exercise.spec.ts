@@ -1,5 +1,5 @@
-import { it, expect, vi } from "vitest";
-import * as work from "./solution.js";
+import { expect, it, vi } from "vitest";
+import * as work from "./emitter.js";
 it("Build a notification channel", async () => {
   const c = work.channel(),
     fn = vi.fn();

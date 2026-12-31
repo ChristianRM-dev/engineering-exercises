@@ -1,0 +1,9 @@
+<h1>Normalize stock items</h1>
+<input #id value="A" /><input #name value="Tea" /><button
+  (click)="save(id.value, name.value)"
+>
+  Save
+</button>
+@for (row of rows(); track row.id) {
+<p>{{ row.name }}<button (click)="remove(row.id)">Delete</button></p>
+}

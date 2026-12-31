@@ -1,5 +1,5 @@
-import { it, expect } from "vitest";
-import * as work from "./solution.js";
+import { expect, it } from "vitest";
+import * as work from "./references.js";
 it("Fix a leaking profile edit", async () => {
   const original = { address: { city: "Quito" }, preferences: {} };
   const draft = work.edit(original, "Lima");

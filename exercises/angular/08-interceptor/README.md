@@ -13,35 +13,18 @@ Support must identify requests from the dashboard.
 - Exercise type — Implementation
 - Estimated time — Standard (15–25 min)
 
-## Challenge
+## Review
 
-Register a functional interceptor that adds X-Client with value dashboard only for /users.json.
-
-## Requirements
-
-- Register a functional interceptor that adds X-Client with value dashboard only for /users.json.
+- Implement a functional interceptor that adds X-Client with value dashboard only for /api/angular-08/users.
 - The directory request carries the header and external requests remain unchanged.
 
-## Expected Behavior
+## Files
 
-The directory request carries the header and external requests remain unchanged.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Register a functional interceptor that adds X-Client with value dashboard only for /users.json.
-- [ ] The directory request carries the header and external requests remain unchanged.
-
-## Hints
-
-1. Compare the request reaching the backend with the original request.
-
-## Playground
-
-From the repository root run `npm start` and select angular-08. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 08-interceptor` for the solution tests.
+- [Implementation](interceptor.ts)
+- [Tests](exercise.spec.ts)
+- [Template](interceptor.html)
+- [Styles](interceptor.css)
+- [Service](services/directory.service.ts)
 
 ## Follow-up Interview Questions
 

@@ -1,6 +1,6 @@
-import { it, expect, vi } from "vitest";
 import { TestBed } from "@angular/core/testing";
-import { Exercise } from "./solution";
+import { expect, it, vi } from "vitest";
+import { Exercise } from "./cleanup";
 
 it("Stop polling on destroy", async () => {
   const fixture = TestBed.createComponent(Exercise);

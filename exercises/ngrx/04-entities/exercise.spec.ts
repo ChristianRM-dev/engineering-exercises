@@ -1,11 +1,11 @@
-import { provideStore } from "@ngrx/store";
-import { it, expect } from "vitest";
 import { TestBed } from "@angular/core/testing";
-import { Exercise, providers } from "./solution";
+import { provideStore } from "@ngrx/store";
+import { expect, it } from "vitest";
+import { Exercise, routeProviders } from "./entities";
 
 it("Normalize stock items", async () => {
   TestBed.configureTestingModule({
-    providers: [provideStore(), ...providers],
+    providers: [provideStore(), ...routeProviders],
   });
   const fixture = TestBed.createComponent(Exercise);
   const app = fixture.componentInstance;

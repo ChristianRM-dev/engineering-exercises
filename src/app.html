@@ -1,0 +1,36 @@
+<nav aria-label="Practice">
+  <label
+    >Topic
+    <select
+      id="category"
+      #topic
+      [value]="entry().category"
+      (change)="selectTopic(topic.value)"
+    >
+      @for (category of topics; track category) {
+      <option [value]="category" [selected]="entry().category === category">
+        {{ category }}
+      </option>
+      }
+    </select></label
+  >
+  <label
+    >Exercise
+    <select
+      id="exercise"
+      #exercise
+      [value]="entry().id"
+      (change)="selectExercise(exercise.value)"
+    >
+      @for (item of exercises(); track item.id) {
+      <option [value]="item.id" [selected]="entry().id === item.id">
+        {{ item.id.slice(-2) }} · {{ item.title }}
+      </option>
+      }
+    </select></label
+  >
+</nav>
+<p id="brief">{{ entry().brief }}</p>
+<code id="source">{{entry().file}}</code>
+<hr />
+<main><router-outlet /></main>

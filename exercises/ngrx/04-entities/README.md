@@ -13,35 +13,17 @@ An inventory list gets duplicate IDs during updates.
 - Exercise type — Implementation
 - Estimated time — Advanced (30–45 min)
 
-## Challenge
-
-Use NgRx Entity to normalize stock and expose all rows through a selector.
-
-## Requirements
+## Review
 
 - Use NgRx Entity to normalize stock and expose all rows through a selector.
 - Saving A twice updates its name without duplication. Delete A leaves no rows.
 
-## Expected Behavior
+## Files
 
-Saving A twice updates its name without duplication. Delete A leaves no rows.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Use NgRx Entity to normalize stock and expose all rows through a selector.
-- [ ] Saving A twice updates its name without duplication. Delete A leaves no rows.
-
-## Hints
-
-1. Compare the stable ID list with the lookup table after an edit.
-
-## Playground
-
-From the repository root run `npm start` and select ngrx-04. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 04-entities` for the solution tests.
+- [Implementation](entities.ts)
+- [Tests](exercise.spec.ts)
+- [Template](entities.html)
+- [Styles](entities.css)
 
 ## Follow-up Interview Questions
 

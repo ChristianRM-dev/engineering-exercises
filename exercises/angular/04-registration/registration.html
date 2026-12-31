@@ -1,0 +1,6 @@
+<h1>Validate an invitation</h1>
+<form (ngSubmit)="save()">
+  <input aria-label="Email" [formControl]="email" /><button>Invite</button>
+  @if (email.touched && email.invalid) { Enter a valid email }
+</form>
+{{ saved() }}

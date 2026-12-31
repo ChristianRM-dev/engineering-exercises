@@ -13,35 +13,18 @@ Two panels request the same directory.
 - Exercise type — Implementation
 - Estimated time — Standard (15–25 min)
 
-## Challenge
-
-Share one in-flight HTTP call and replay its result for the component lifetime.
-
-## Requirements
+## Review
 
 - Share one in-flight HTTP call and replay its result for the component lifetime.
 - A late subscriber reuses the response. Explicit refresh invalidates it and starts a new call.
 
-## Expected Behavior
+## Files
 
-A late subscriber reuses the response. Explicit refresh invalidates it and starts a new call.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Share one in-flight HTTP call and replay its result for the component lifetime.
-- [ ] A late subscriber reuses the response. Explicit refresh invalidates it and starts a new call.
-
-## Hints
-
-1. Compare overlapping subscribers with a subscriber arriving after completion.
-
-## Playground
-
-From the repository root run `npm start` and select rxjs-06. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 06-cache` for the solution tests.
+- [Implementation](cache.ts)
+- [Tests](exercise.spec.ts)
+- [Template](cache.html)
+- [Styles](cache.css)
+- [Service](services/directory.service.ts)
 
 ## Follow-up Interview Questions
 

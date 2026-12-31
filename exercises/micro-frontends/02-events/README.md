@@ -13,35 +13,17 @@ A dashboard must tolerate a missing inventory bundle.
 - Exercise type — Architecture
 - Estimated time — Advanced (30–45 min)
 
-## Challenge
-
-Send a SKU from the remote to the shell and handle remote loading failures.
-
-## Requirements
+## Review
 
 - Send a SKU from the remote to the shell and handle remote loading failures.
 - Selecting Tea displays T1 in the shell. Simulate outage shows Unavailable and Retry. Retrying restores the tile.
 
-## Expected Behavior
+## Files
 
-Selecting Tea displays T1 in the shell. Simulate outage shows Unavailable and Retry. Retrying restores the tile.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Send a SKU from the remote to the shell and handle remote loading failures.
-- [ ] Selecting Tea displays T1 in the shell. Simulate outage shows Unavailable and Retry. Retrying restores the tile.
-
-## Hints
-
-1. Use Simulate outage to exercise the failure path.
-
-## Playground
-
-From the repository root run `npm start` and select micro-frontends-02. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 02-events` for the solution tests.
+- [Implementation](events.ts)
+- [Tests](exercise.spec.ts)
+- [Template](events.html)
+- [Styles](events.css)
 
 ## Follow-up Interview Questions
 

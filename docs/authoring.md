@@ -1,7 +1,7 @@
 # Adding an exercise
 
-Keep the next unused two-digit ID and the existing category. A component exercise exports a standalone class named Exercise from challenge.ts and solution.ts. Put any route-scoped dependencies in an exported providers array and nested routes in routes. Share src/styles.scss. Add a separate exercise.spec.ts that imports the solution. To check a candidate locally, temporarily switch that import to the challenge.
+Use the next unused two-digit ID in the category. Run `node scripts/new.mjs angular 11-example` to scaffold a component. Fill in the review notes, implementation and tests. Add a row to the root catalog with links to the directory, implementation and test.
 
-For language exercises export demo from each file. The shared runner displays its return value. For testing exercises use example.ts, challenge.spec.ts and solution.spec.ts.
+Export a class named Exercise. Angular 20 defaults to standalone components. Import template dependencies locally and use separate HTML and CSS files. Keep global defaults in src/styles.css and app providers in src/main.ts. Bind injected dependencies to separate fields. Place services in the exercise's services directory and provide them locally. Add db.json for HTTP examples and use /api/<id>/<collection>. Export routeProviders for feature state or effects and routes for child routes.
 
-Include an English README with the same sections as the first exercise. Put the solution reasoning in a comment in the solution file. Add a catalog row to the root README using the existing column order. The catalog script generates static import paths for Angular at startup. Restart after adding files or editing the briefs. Run npm run validate before publishing.
+Language exercises export a demo function. Keep comments about implementation choices close to the code. Restart after editing review notes or fixtures. Run npm run validate before publishing.

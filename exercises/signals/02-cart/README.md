@@ -13,35 +13,17 @@ A cashier adjusts order quantities.
 - Exercise type — Implementation
 - Estimated time — Standard (15–25 min)
 
-## Challenge
-
-Compute item count and total cents from cart lines. Prevent negative quantities.
-
-## Requirements
+## Review
 
 - Compute item count and total cents from cart lines. Prevent negative quantities.
 - Initially show 3 items and 450 cents. Removing Tea leaves 2 and 200.
 
-## Expected Behavior
+## Files
 
-Initially show 3 items and 450 cents. Removing Tea leaves 2 and 200.
-
-## Constraints
-
-Use the supplied local fixtures and preserve the public API. Edit the challenge file in this folder.
-
-## Acceptance Criteria
-
-- [ ] Compute item count and total cents from cart lines. Prevent negative quantities.
-- [ ] Initially show 3 items and 450 cents. Removing Tea leaves 2 and 200.
-
-## Hints
-
-1. Write down which quantities affect both totals.
-
-## Playground
-
-From the repository root run `npm start` and select signals-02. Edit [challenge](challenge.ts) or compare the [solution](solution.ts). Run `npm test -- 02-cart` for the solution tests.
+- [Implementation](cart.ts)
+- [Tests](exercise.spec.ts)
+- [Template](cart.html)
+- [Styles](cart.css)
 
 ## Follow-up Interview Questions
 

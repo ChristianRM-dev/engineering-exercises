@@ -1,5 +1,5 @@
-import { it, expect } from "vitest";
-import * as work from "./solution";
+import { expect, it } from "vitest";
+import * as work from "./guard";
 it("Validate user payloads", async () => {
   expect(work.demo()).toBe(true);
   expect(work.isUser(null)).toBe(false);

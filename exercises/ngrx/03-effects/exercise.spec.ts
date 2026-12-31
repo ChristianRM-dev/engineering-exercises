@@ -1,15 +1,15 @@
-import { provideStore } from "@ngrx/store";
-import { it, expect } from "vitest";
 import { TestBed } from "@angular/core/testing";
-import { Exercise, providers } from "./solution";
+import { provideStore } from "@ngrx/store";
+import { expect, it } from "vitest";
+import { Exercise, routeProviders } from "./effects";
 
 import {
-  provideHttpClientTesting,
   HttpTestingController,
+  provideHttpClientTesting,
 } from "@angular/common/http/testing";
 it("Load users with Effects", async () => {
   TestBed.configureTestingModule({
-    providers: [provideStore(), ...providers, provideHttpClientTesting()],
+    providers: [provideStore(), ...routeProviders, provideHttpClientTesting()],
   });
   const fixture = TestBed.createComponent(Exercise);
   const app = fixture.componentInstance;
@@ -17,9 +17,9 @@ it("Load users with Effects", async () => {
   const http = TestBed.inject(HttpTestingController);
   app.load();
   expect(app.status()).toBe("Loading");
-  http.expectOne("/names.json").error(new ProgressEvent("error"));
+  http.expectOne("/api/ngrx-03/users").error(new ProgressEvent("error"));
   expect(app.status()).toBe("Offline");
   app.load();
-  http.expectOne("/names.json").flush(["Ada"]);
+  http.expectOne("/api/ngrx-03/users").flush([{ id: 1, name: "Ada" }]);
   expect(app.status()).toBe("Ada");
 });
