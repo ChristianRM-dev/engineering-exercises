@@ -1,4 +1,3 @@
-// defer creates fresh work on each subscription. Limit retries to safe operations and add backoff for production.
 import { Component, signal } from "@angular/core";
 import { catchError, defer, Observable, of, retry } from "rxjs";
 
@@ -17,6 +16,7 @@ export class Exercise {
   }
   lookup(factory: () => Observable<string>) {
     return defer(factory).pipe(
+      // Each retry calls the factory again, for up to three attempts.
       retry(2),
       catchError(() => of("Offline")),
     );

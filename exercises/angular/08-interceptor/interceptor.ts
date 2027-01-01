@@ -1,4 +1,3 @@
-// Clone only the targeted request. A narrow allowlist prevents leaking internal metadata.
 import { Component, DestroyRef, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { DirectoryService } from "./services/directory.service";
@@ -14,6 +13,7 @@ export class Exercise {
   private readonly directory = inject(DirectoryService);
   private readonly destroyRef = inject(DestroyRef);
   load() {
+    // The interceptor adds the header outside the component.
     this.directory
       .users()
       .pipe(takeUntilDestroyed(this.destroyRef))

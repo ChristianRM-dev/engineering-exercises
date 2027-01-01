@@ -9,6 +9,7 @@ import { DirectoryService } from "./services/directory.service";
   styleUrl: "./directory.css",
 })
 export class Exercise {
+  // Keep this state until the request succeeds or fails.
   text = signal("Loading");
   private readonly directory = inject(DirectoryService);
   constructor() {

@@ -1,4 +1,3 @@
-// Computed values track reads and need no synchronization effect.
 import { Component, computed, signal } from "@angular/core";
 
 @Component({
@@ -8,6 +7,7 @@ import { Component, computed, signal } from "@angular/core";
 })
 export class Exercise {
   count = signal(2);
+  // Reading count here makes the label follow stock changes.
   status = computed(() => (this.count() ? "Available" : "Sold out"));
   pick() {
     this.count.update((n) => Math.max(0, n - 1));

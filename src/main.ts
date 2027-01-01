@@ -9,6 +9,7 @@ import { routes } from "./routes";
 
 bootstrapApplication(App, {
   providers: [
+    // Register HTTP once for all exercise routes.
     provideHttpClient(withInterceptors([identify])),
     provideStore(),
     provideZonelessChangeDetection(),

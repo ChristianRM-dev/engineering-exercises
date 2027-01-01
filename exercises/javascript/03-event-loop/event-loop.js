@@ -1,4 +1,3 @@
-// The current stack completes first. Promise reactions drain as microtasks before the timer task.
 export function trace() {
   const events = ["start"];
   return new Promise((done) => {
@@ -6,6 +5,7 @@ export function trace() {
       events.push("timer");
       done(events);
     }, 0);
+    // This microtask runs after the current stack and before the timer.
     Promise.resolve().then(() => events.push("promise"));
     events.push("end");
   });

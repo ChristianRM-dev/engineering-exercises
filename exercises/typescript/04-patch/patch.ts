@@ -1,6 +1,6 @@
-// Utility types follow schema changes. Runtime payloads still need validation.
 type Product = { id: string; name: string; stock: number };
 type Summary = Pick<Product, "id" | "name">;
+// Allow partial edits while keeping the ID out of the patch.
 type Edit = Partial<Omit<Product, "id">>;
 export type Inventory = Record<string, Product>;
 export function update(row: Product, patch: Edit) {

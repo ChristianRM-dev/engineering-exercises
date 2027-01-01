@@ -19,6 +19,7 @@ export class Exercise {
       .subscribe((v) => this.data.set(JSON.stringify(v)));
   }
   refresh() {
+    // Discard the saved response before requesting fresh data.
     this.directory.invalidate();
     this.load();
   }

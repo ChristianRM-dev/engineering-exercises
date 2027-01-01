@@ -5,6 +5,7 @@ import { DirectoryService } from "./services/directory.service";
 
 import { Lookup } from "./users.effects";
 import { load, reducer } from "./users.state";
+// Register the feature state and effect when this route loads.
 export const routeProviders = [
   DirectoryService,
   provideState("status", reducer),

@@ -1,4 +1,4 @@
-// Constraining K to keyof T rules out misspelled columns. T[K] preserves nullable values.
+// The chosen key determines the type of every returned value.
 export function pluck<T, K extends keyof T>(
   rows: readonly T[],
   key: K,

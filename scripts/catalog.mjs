@@ -12,6 +12,7 @@ for (const [, id, title, path, category] of read("README.md").matchAll(
     .replace(/^- /gm, "");
   const file = path + doc.match(/\[Implementation\]\(([^)]+)\)/)[1];
   const module = file.replace(/\.ts$/, "");
+  // Generate literal import paths so Angular can bundle each example separately.
   entries.push(
     `{...${JSON.stringify({ id, title, category, file, brief })},load:()=>import('../${module}')}`,
   );

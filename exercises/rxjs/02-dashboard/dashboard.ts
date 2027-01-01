@@ -1,4 +1,3 @@
-// forkJoin needs completion. combineLatest only needs a value from every source and can update repeatedly.
 import { Component, signal } from "@angular/core";
 import { combineLatest, forkJoin, map, Observable, of } from "rxjs";
 
@@ -16,6 +15,7 @@ export class Exercise {
     );
   }
   total(a: Observable<number>, b: Observable<number>, live: boolean) {
+    // Live totals update as values arrive. A snapshot waits for completion.
     return (live ? combineLatest([a, b]) : forkJoin([a, b])).pipe(
       map(([x, y]) => x + y),
     );

@@ -16,6 +16,7 @@ export class TasksService {
   add(name: string) {
     return this.http.post<Task>(this.url, { name });
   }
+  // PATCH sends only the field that changed.
   rename(id: number, name: string) {
     return this.http.patch<Task>(this.url + "/" + id, { name });
   }

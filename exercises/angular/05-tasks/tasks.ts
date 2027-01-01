@@ -49,6 +49,7 @@ export class Exercise {
     source
       .pipe(
         takeUntilDestroyed(this.destroyRef),
+        // Unlock the form after success, failure or cancellation.
         finalize(() => this.pending.set(false)),
       )
       .subscribe({

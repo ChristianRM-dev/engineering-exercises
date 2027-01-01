@@ -6,5 +6,6 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 })
 export class Row {
   @Input({ required: true }) name!: string;
+  // Let the parent decide what happens when this row is chosen.
   @Output() choose = new EventEmitter<string>();
 }

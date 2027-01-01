@@ -3,6 +3,7 @@ import { RouterLink, RouterOutlet, Routes } from "@angular/router";
 import { guard } from "./access.guard";
 import { Home } from "./home";
 import { AccessService } from "./services/access.service";
+// The guard and the page share this route's access flag.
 export const routeProviders = [AccessService];
 export const routes: Routes = [
   {

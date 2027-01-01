@@ -1,8 +1,8 @@
-// A component-scoped store isolates queues. patchState updates the collection and the count derives from state.
 import { Component, computed, inject } from "@angular/core";
 import {
   patchState,
   signalStore,
+  // Derive the count from the queue so the two cannot drift apart.
   withComputed,
   withMethods,
   withState,

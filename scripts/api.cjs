@@ -12,6 +12,7 @@ function createApi() {
       if (!item.isDirectory()) continue;
       const folder = join(base, item.name);
       if (!readdirSync(folder).includes("db.json")) continue;
+      // Each router gets a fresh in-memory copy on startup.
       const data = JSON.parse(readFileSync(join(folder, "db.json"), "utf8"));
       const id = category.name + "-" + item.name.slice(0, 2);
       server.use("/api/" + id, jsonServer.router(data));

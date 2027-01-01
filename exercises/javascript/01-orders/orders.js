@@ -1,5 +1,5 @@
-// A single pass avoids intermediate arrays. A null prototype supports arbitrary currency keys.
 export function totals(rows) {
+  // A null prototype keeps inherited keys out of the totals.
   const sums = Object.create(null);
   for (const { paid, currency, cents } of rows)
     if (paid) sums[currency] = (sums[currency] ?? 0) + cents;

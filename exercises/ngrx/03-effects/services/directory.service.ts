@@ -13,6 +13,7 @@ export class DirectoryService {
   users() {
     return this.http.get<User[]>("/api/ngrx-03/users");
   }
+  // Expose only the names the view needs.
   names() {
     return this.users().pipe(map((users) => users.map((user) => user.name)));
   }

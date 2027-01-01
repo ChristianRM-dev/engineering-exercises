@@ -1,4 +1,3 @@
-// A wrapper per registration isolates duplicates. Snapshotting the set defers mid-delivery membership changes to the next event.
 export function channel() {
   const listeners = new Set();
   return {
@@ -10,6 +9,7 @@ export function channel() {
       };
     },
     emit(value) {
+      // Snapshot the listeners so edits during delivery affect the next event.
       for (const listener of [...listeners]) listener(value);
     },
   };

@@ -1,4 +1,3 @@
-// Create both bridges once in an injection context. switchMap drops stale responses and Angular owns teardown.
 import { Component, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { delay, of, switchMap } from "rxjs";
@@ -11,6 +10,7 @@ import { delay, of, switchMap } from "rxjs";
 export class Exercise {
   query = signal("");
   result = toSignal(
+    // Run the query through RxJS and expose the latest result as a signal.
     toObservable(this.query).pipe(
       switchMap((q) => of(q.toUpperCase()).pipe(delay(50))),
     ),

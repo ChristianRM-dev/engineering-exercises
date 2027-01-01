@@ -1,4 +1,3 @@
-// Non-nullability keeps reset values predictable. Validate again at the server.
 import { Component, signal } from "@angular/core";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
 
@@ -15,6 +14,7 @@ export class Exercise {
   });
   saved = signal("");
   save() {
+    // Show validation feedback even if the user skipped the field.
     this.email.markAsTouched();
     if (this.email.valid) this.saved.set(this.email.value);
   }

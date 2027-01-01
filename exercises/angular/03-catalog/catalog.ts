@@ -1,4 +1,3 @@
-// Filter returns a fresh array so sorting preserves the input order for other views.
 import { Component, computed, signal } from "@angular/core";
 
 @Component({
@@ -20,6 +19,7 @@ export class Exercise {
           x.name.toLowerCase().includes(this.query().trim().toLowerCase()) &&
           (!this.stock() || x.available),
       )
+      // Filtering produces a copy, so sorting leaves the catalog intact.
       .sort((a, b) => a.price - b.price),
   );
 }

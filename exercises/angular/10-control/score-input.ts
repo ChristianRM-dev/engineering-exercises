@@ -18,6 +18,7 @@ export class Score implements ControlValueAccessor {
   change = (n: number) => {};
   touch = () => {};
   writeValue(n: number | null) {
+    // A write from the form must not trigger another change event.
     this.value = n ?? 0;
   }
   registerOnChange(fn: (n: number) => void) {
@@ -32,6 +33,7 @@ export class Score implements ControlValueAccessor {
   increment() {
     if (!this.disabled) {
       this.value++;
+      // Report user edits back to the form.
       this.change(this.value);
     }
   }

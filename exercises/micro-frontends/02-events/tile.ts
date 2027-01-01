@@ -7,6 +7,7 @@ import { Component } from "@angular/core";
 })
 export class Tile {
   select() {
+    // Publish the SKU without importing the shell.
     window.dispatchEvent(new CustomEvent("stock:select", { detail: "T1" }));
   }
 }

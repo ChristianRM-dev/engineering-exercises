@@ -9,6 +9,7 @@ export interface User {
 @Injectable()
 export class DirectoryService {
   private readonly http = inject(HttpClient);
+  // Each subscription starts a new HTTP request.
   users() {
     return this.http.get<User[]>("/api/angular-01/users");
   }

@@ -1,5 +1,5 @@
-// Spread copies a single level. Copy only objects on the edited path to preserve structural sharing.
 export function edit(user, city) {
+  // Copy both levels so the original address stays unchanged.
   return { ...user, address: { ...user.address, city } };
 }
 export function demo() {

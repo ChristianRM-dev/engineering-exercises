@@ -1,4 +1,3 @@
-// OnPush compares input identity. A new object makes the changed input visible.
 import { Component } from "@angular/core";
 
 import { Badge } from "./task-badge";
@@ -11,6 +10,7 @@ import { Badge } from "./task-badge";
 export class Exercise {
   task = { state: "Draft" };
   approve() {
+    // A new reference makes the change visible to the OnPush child.
     this.task = { ...this.task, state: "Approved" };
   }
 }

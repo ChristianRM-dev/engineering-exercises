@@ -1,6 +1,6 @@
-// Check object shape before property access. Type predicates are promises the compiler cannot verify.
 export function isUser(x: unknown): x is { id: number; name: string } {
   return (
+    // Exclude null and arrays before checking the user fields.
     typeof x === "object" &&
     x !== null &&
     !Array.isArray(x) &&

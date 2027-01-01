@@ -1,13 +1,14 @@
-// switchMap unsubscribes the previous inner stream on each debounced term. Cancellation depends on transport teardown.
 import { Component, signal } from "@angular/core";
 import {
   debounceTime,
   delay,
+  // Skip consecutive repeats of the same search term.
   distinctUntilChanged,
   map,
   Observable,
   of,
   Subject,
+  // A new debounced term cancels the previous lookup.
   switchMap,
 } from "rxjs";
 

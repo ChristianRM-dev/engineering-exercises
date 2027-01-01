@@ -1,4 +1,3 @@
-// The adapter manages IDs and the entity map together. Upserting by stable ID prevents duplicate rows.
 import { Component, inject } from "@angular/core";
 import { createEntityAdapter, EntityState } from "@ngrx/entity";
 import {
@@ -16,9 +15,11 @@ const save = createAction("[Stock] Save", props<Item>()),
   remove = createAction("[Stock] Delete", props<{ id: string }>());
 const reducer = createReducer(
   adapter.getInitialState(),
+  // A repeated ID updates the existing row.
   on(save, (state, { id, name }) => adapter.upsertOne({ id, name }, state)),
   on(remove, (state, { id }) => adapter.removeOne(id, state)),
 );
+// Scope the adapter's selectors to the stock feature.
 const selectors = adapter.getSelectors(
   (s: { stock: EntityState<Item> }) => s.stock,
 );

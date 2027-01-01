@@ -7,6 +7,7 @@ export const routes: Routes = catalog.map((entry) => ({
   title: entry.title,
   loadChildren: async (): Promise<Routes> => {
     const exercise = await entry.load();
+    // Language examples use the shared runner instead of a component.
     if ("demo" in exercise) {
       return [
         {

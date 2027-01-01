@@ -28,6 +28,7 @@ it("Test the directory", async () => {
     .flush(null, { status: 503, statusText: "Unavailable" });
   second.detectChanges();
   expect(second.nativeElement.textContent).toContain("Offline");
+  // Read the service from the component that provides it.
   const result = firstValueFrom(
     fixture.debugElement.injector.get(DirectoryService).names(),
   );

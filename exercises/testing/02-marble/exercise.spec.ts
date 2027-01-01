@@ -12,6 +12,7 @@ it("Test overlapping jobs", async () => {
 
   new TestScheduler((actual, expected) => expect(actual).toEqual(expected)).run(
     ({ cold, expectObservable }) => {
+      // b arrives before a finishes, so switchMap drops a.
       const source = cold<string>("a-b---|");
       expectObservable(app.jobs(source, true)).toBe("---a-b|");
       expectObservable(app.jobs(source, false)).toBe("-----b|");

@@ -1,4 +1,3 @@
-// A pure reducer enforces the lower bound for every caller. The selector decouples the view from the feature key.
 import { Component, inject } from "@angular/core";
 import {
   Store,
@@ -14,8 +13,10 @@ const open = createAction("[Tickets] Open"),
 const reducer = createReducer(
   0,
   on(open, (n) => n + 1),
+  // Enforce the lower bound for every caller.
   on(resolve, (n) => Math.max(0, n - 1)),
 );
+// The selector keeps the state layout out of the component.
 const count = createSelector(
   (state: { tickets: number }) => state.tickets,
   (n) => n,

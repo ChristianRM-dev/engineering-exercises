@@ -10,11 +10,12 @@ export interface User {
 @Injectable()
 export class DirectoryService {
   private readonly http = inject(HttpClient);
-  // refCount releases unfinished work when readers leave. Completed responses remain cached until the field is replaced.
   private cached?: Observable<User[]>;
+  // Share one request and replay its result until invalidation.
   users() {
     return (this.cached ??= this.http
       .get<User[]>("/api/rxjs-06/users")
+      // Cancel unfinished work when the last subscriber leaves.
       .pipe(shareReplay({ bufferSize: 1, refCount: true })));
   }
   invalidate() {

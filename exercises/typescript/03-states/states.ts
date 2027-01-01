@@ -1,4 +1,3 @@
-// A never assignment makes adding a new variant a compile-time decision.
 export type State =
   | { kind: "loading" }
   | { kind: "ready"; rows: string[] }
@@ -12,6 +11,7 @@ export function render(state: State) {
     case "failed":
       return state.error;
   }
+  // A new unhandled variant makes this assignment fail at compile time.
   const unexpected: never = state;
   return unexpected;
 }

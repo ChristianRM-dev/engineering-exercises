@@ -1,4 +1,3 @@
-// Reset state before each request and disable overlapping loads. Error handling stays inside the subscription so a new call can recover.
 import { Component, DestroyRef, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { DirectoryService, User } from "./services/directory.service";
@@ -19,6 +18,7 @@ export class Exercise {
   }
   load() {
     this.state.set("loading");
+    // Hide stale results while the next request is in flight.
     this.users.set([]);
     this.directory
       .users()

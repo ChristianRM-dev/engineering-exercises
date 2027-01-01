@@ -1,8 +1,9 @@
-// Each wrapper owns one timer. An arrow callback captures the receiver from the latest invocation.
 export function debounce(fn, ms) {
   let timer;
   return function (...args) {
+    // Only the last call in a burst gets to run.
     clearTimeout(timer);
+    // Keep the caller's receiver and arguments until the timer fires.
     timer = setTimeout(() => fn.apply(this, args), ms);
   };
 }

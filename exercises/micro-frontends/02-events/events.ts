@@ -1,4 +1,3 @@
-// Load the tile on demand through a typed module boundary. The local import simulates a remote without a second server. A production remote also needs version negotiation and a trusted manifest.
 import { NgComponentOutlet } from "@angular/common";
 import { Component, Type, signal } from "@angular/core";
 
@@ -17,9 +16,11 @@ export class Exercise {
     void this.load();
   }
   receive(event: Event) {
+    // The tile sends its SKU in the custom event payload.
     this.sku.set((event as CustomEvent<string>).detail);
   }
   simulateFailure() {
+    // Clear the previous tile before simulating a failed import.
     this.tile.set(null);
     void this.load(() => Promise.reject(new Error("Unavailable"))).catch(
       () => {},

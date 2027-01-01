@@ -1,4 +1,3 @@
-// The parent owns selection. A typed output keeps the row independent of its container.
 import { Component, signal } from "@angular/core";
 
 import { Row } from "./task-row";
@@ -9,5 +8,6 @@ import { Row } from "./task-row";
   styleUrl: "./components.css",
 })
 export class Exercise {
+  // The parent keeps the selection across all rows.
   selected = signal("None");
 }

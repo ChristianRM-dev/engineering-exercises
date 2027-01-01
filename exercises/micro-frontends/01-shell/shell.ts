@@ -1,4 +1,3 @@
-// Load the tile on demand through a typed module boundary. The local import simulates a remote without a second server. A production remote also needs version negotiation and a trusted manifest.
 import { NgComponentOutlet } from "@angular/common";
 import { Component, Type, signal } from "@angular/core";
 
@@ -17,6 +16,7 @@ export class Exercise {
     void this.load();
   }
   receive(event: Event) {}
+  // A lazy local import simulates a remote tile in one app.
   async load(
     fetchTile: () => Promise<{ Tile: Type<unknown> }> = () => import("./tile"),
   ) {

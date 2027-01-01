@@ -1,4 +1,3 @@
-// takeUntilDestroyed binds the subscription to the injection context without a separate subject.
 import { Component, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { interval } from "rxjs";
@@ -12,6 +11,7 @@ export class Exercise {
   ticks = signal(0);
   constructor() {
     interval(1000)
+      // Leaving the page stops the interval.
       .pipe(takeUntilDestroyed())
       .subscribe(() => this.ticks.update((n) => n + 1));
   }

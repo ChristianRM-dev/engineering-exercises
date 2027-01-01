@@ -1,4 +1,3 @@
-// Catch errors inside switchMap so the outer action subscription stays alive.
 import { inject, Injectable } from "@angular/core";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, map, of, switchMap } from "rxjs";
@@ -15,6 +14,7 @@ export class Lookup {
       switchMap(() =>
         this.directory.names().pipe(
           map((names) => success({ names })),
+          // Handle errors inside the request so future load actions still work.
           catchError(() => of(failure())),
         ),
       ),

@@ -1,8 +1,8 @@
-// A type parameter connects the input, predicate and optional result without casts.
 export function first<T>(
   rows: readonly T[],
   match: (row: T) => boolean,
 ): T | undefined {
+  // The result keeps the input item type, or is undefined if none match.
   return rows.find(match);
 }
 export function demo() {

@@ -1,4 +1,3 @@
-// Integer cents avoid fractional price drift. Immutable updates invalidate both computed values.
 import { Component, computed, signal } from "@angular/core";
 
 @Component({
@@ -12,6 +11,7 @@ export class Exercise {
     { name: "Milk", price: 100, qty: 2 },
   ]);
   count = computed(() => this.lines().reduce((s, x) => s + x.qty, 0));
+  // Keep prices in cents to avoid rounding fractional amounts.
   total = computed(() => this.lines().reduce((s, x) => s + x.qty * x.price, 0));
   change(name: string, n: number) {
     this.lines.update((rows) =>

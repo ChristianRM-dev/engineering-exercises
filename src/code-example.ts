@@ -16,6 +16,7 @@ export class CodeExample {
   async run() {
     try {
       this.result.set(
+        // Await both synchronous demos and promises before formatting.
         JSON.stringify(await this.example.demo(), null, 2) ?? "No result",
       );
     } catch (error) {
