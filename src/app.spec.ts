@@ -15,6 +15,7 @@ it("keeps the same navigation while switching exercises", async () => {
   const root = fixture.nativeElement;
   const nav = root.querySelector("nav");
   for (const url of [
+    "/angular-04",
     "/signals-01",
     "/ngrx-02",
     "/ngrx-03",
@@ -27,8 +28,9 @@ it("keeps the same navigation while switching exercises", async () => {
     expect(root.querySelector("nav")).toBe(nav);
     expect(root.querySelector("main h1")).toBeTruthy();
     expect(root.querySelector("#exercise").value).toBe(url.split("/")[1]);
+    const position = root.querySelector("#exercise").selectedIndex + 1;
     expect(root.querySelector("code").textContent).toContain(
-      url.split("/")[1].slice(-2) + "-",
+      "/" + String(position).padStart(2, "0") + "-",
     );
   }
 });

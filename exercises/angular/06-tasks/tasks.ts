@@ -7,7 +7,7 @@ import {
   Validators,
 } from "@angular/forms";
 import { Observable, finalize } from "rxjs";
-import { Task, TasksService } from "./services/tasks.service";
+import { Priority, Task, TasksService } from "./services/tasks.service";
 
 @Component({
   selector: "angular-05-review",
@@ -33,6 +33,15 @@ export class Exercise {
         Validators.maxLength(60),
       ],
     }),
+    description: new FormControl("", {
+      nonNullable: true,
+      validators: [Validators.maxLength(200)],
+    }),
+    priority: new FormControl<Priority>("Medium", {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+    completed: new FormControl(false, { nonNullable: true }),
   });
 
   constructor() {
@@ -43,7 +52,13 @@ export class Exercise {
   }
   edit(task: Task) {
     this.editingId.set(task.id);
-    this.form.reset({ name: task.name });
+    // Supply defaults for tasks created before the form expanded.
+    this.form.reset({
+      name: task.name,
+      description: task.description ?? "",
+      priority: task.priority ?? "Medium",
+      completed: task.completed ?? false,
+    });
   }
 
   cancel() {
@@ -52,17 +67,17 @@ export class Exercise {
   }
 
   save() {
-    const name = this.form.controls.name;
+    const { name, description } = this.form.controls;
     // Validate the same trimmed value that the API receives.
     name.setValue(name.value.trim());
-    name.markAsTouched();
+    description.setValue(description.value.trim());
+    this.form.markAllAsTouched();
     if (this.form.invalid) return;
 
+    const draft = this.form.getRawValue();
     const id = this.editingId();
     const request =
-      id === null
-        ? this.service.add(name.value)
-        : this.service.rename(id, name.value);
+      id === null ? this.service.add(draft) : this.service.update(id, draft);
 
     this.request(request, (saved) => {
       this.tasks.update((rows) =>

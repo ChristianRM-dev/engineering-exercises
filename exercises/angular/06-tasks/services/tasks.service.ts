@@ -1,7 +1,17 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 
-export interface Task {
+export type Priority = "Low" | "Medium" | "High";
+
+export interface TaskDraft {
+  name: string;
+  description: string;
+  priority: Priority;
+  completed: boolean;
+}
+
+// Older records may contain only an ID and a name.
+export interface Task extends Partial<TaskDraft> {
   id: string;
   name: string;
 }
@@ -15,12 +25,11 @@ export class TasksService {
   list() {
     return this.http.get<Task[]>(tasksUrl);
   }
-  add(name: string) {
-    return this.http.post<Task>(tasksUrl, { name });
+  add(draft: TaskDraft) {
+    return this.http.post<Task>(tasksUrl, draft);
   }
-  // PATCH sends only the field that changed.
-  rename(id: Task["id"], name: string) {
-    return this.http.patch<Task>(tasksUrl + "/" + id, { name });
+  update(id: Task["id"], draft: TaskDraft) {
+    return this.http.patch<Task>(tasksUrl + "/" + id, draft);
   }
   remove(id: Task["id"]) {
     return this.http.delete<void>(tasksUrl + "/" + id);

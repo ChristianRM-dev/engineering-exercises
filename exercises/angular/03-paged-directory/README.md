@@ -2,7 +2,7 @@
 
 ## Overview
 
-Compare local filtering in [angular-03](../03-catalog/) with a directory that fetches one page at a time.
+Compare local filtering in [angular-03](../05-catalog/) with a directory that fetches one page at a time.
 
 ## Metadata
 

@@ -27,5 +27,5 @@ Warehouse staff need a compact product finder.
 
 ## Follow-up Interview Questions
 
-- Which operations would move to the server for a million products? Compare [angular-11](../11-paged-directory/).
+- Which operations would move to the server for a million products? Compare [angular-11](../03-paged-directory/).
 - How would you handle accented search terms?

@@ -15,8 +15,12 @@ Reviewers maintain a shared online work queue.
 
 ## Review
 
-- List tasks and support create, rename and delete by stable ID.
+- Create and edit tasks with a name, optional description (up to 200 characters), priority and completion status.
 - Use one reactive form for creation and editing. Trim names and require 3–60 characters. Keep the draft on failure.
+
+## MockAPI fields
+
+Use strings for `name`, `description` and `priority` (Low, Medium or High), and a boolean for `completed`. Older records default to an empty description, Medium priority and open status.
 
 ## Files
 

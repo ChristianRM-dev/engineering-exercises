@@ -6,7 +6,7 @@ if (
   ) ||
   !/^\d\d-[a-z0-9-]+$/.test(slug)
 )
-  throw Error("Use node scripts/new.mjs angular 11-example");
+  throw Error("Use node scripts/new.mjs angular 12-example");
 const id = category + "-" + slug.slice(0, 2);
 if (globSync("exercises/" + category + "/" + slug.slice(0, 2) + "-*").length)
   throw Error("ID already in use");

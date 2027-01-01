@@ -4,11 +4,25 @@ const read = (file) => readFileSync(file, "utf8");
 const ids = new Set();
 const index = read("README.md");
 const briefs = globSync("exercises/*/*/README.md");
+const positions = new Map();
+for (const [, id, dir, cat] of index.matchAll(
+  /^\| ([\w-]+) \| .*?\]\((exercises\/[^)]+)\/\) \| ([\w-]+) \|/gm,
+)) {
+  const position = (positions.get(cat) ?? 0) + 1;
+  positions.set(cat, position);
+  const prefix = String(position).padStart(2, "0");
+  if (
+    !dir.startsWith("exercises/" + cat + "/" + prefix + "-") ||
+    !read(dir + "/README.md").includes("ID — " + id + "\n")
+  )
+    throw Error("Check catalog order and ID for " + dir);
+}
 for (const file of briefs) {
   const dir = dirname(file);
   const [, cat, slug] = dir.split("/");
-  const id = cat + "-" + slug.slice(0, 2);
   const doc = read(file);
+  const id = doc.match(/^- ID — ([\w-]+)$/m)?.[1];
+  if (!id?.startsWith(cat + "-")) throw Error("Invalid ID in " + file);
   if (
     ids.has(id) ||
     !/^\d\d-/.test(slug) ||

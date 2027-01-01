@@ -16,10 +16,6 @@
     <label
       >Task name <input formControlName="name" aria-describedby="name-error"
     /></label>
-    <button type="submit">{{ editingId() === null ? "Add" : "Save" }}</button>
-    @if (editingId() !== null) {
-      <button type="button" (click)="cancel()">Cancel</button>
-    }
     <div id="name-error" aria-live="polite">
       @if (name.touched && name.invalid) {
         @if (name.hasError("required")) {
@@ -31,10 +27,43 @@
         }
       }
     </div>
+    @let description = form.controls.description;
+    <label
+      >Description (optional)
+      <textarea
+        formControlName="description"
+        rows="2"
+        aria-describedby="description-error"
+      ></textarea>
+    </label>
+    <div id="description-error" aria-live="polite">
+      @if (description.touched && description.invalid) {
+        Enter at most 200 characters.
+      }
+    </div>
+    <label
+      >Priority
+      <select formControlName="priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+    </label>
+    <label
+      ><input type="checkbox" formControlName="completed" /> Completed</label
+    >
+    <button type="submit">{{ editingId() === null ? "Add" : "Save" }}</button>
+    @if (editingId() !== null) {
+      <button type="button" (click)="cancel()">Cancel</button>
+    }
   </form>
   @for (task of tasks(); track task.id) {
     <div>
-      {{ task.name }}
+      <strong>{{ task.name }}</strong> · {{ task.priority ?? "Medium" }} ·
+      {{ task.completed ? "Done" : "Open" }}
+      @if (task.description) {
+        <p>{{ task.description }}</p>
+      }
       <button (click)="edit(task)" [disabled]="editingId() !== null">
         Edit
       </button>
