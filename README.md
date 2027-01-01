@@ -23,7 +23,7 @@ If GitHub import stalls, generate a direct launcher with `node scripts/open-stac
 
 Each component has separate TypeScript, HTML and CSS files. Shared defaults live in `src/styles.css`. Look in the exercise's `services/` folder for its data access code. Language examples export a demo for the Run button.
 
-`npm start` runs Angular on port 4200 and JSON Server on port 3000. Angular forwards requests under `/api/<id>/` to the exercise's own in-memory copy of `db.json`. Try creating, renaming and deleting tasks in [angular-05](exercises/angular/05-tasks/). Changes survive navigation and reset on server restart. For a static build, run `npm run api` separately and forward `/api/` to port 3000.
+`npm start` runs Angular on port 4200. HTTP examples use [MockAPI](https://mockapi.io/) directly. Changes in [angular-05](exercises/angular/05-tasks/) persist online and are visible to everyone. Only use sample data. Tests use Angular’s HTTP testing backend and never write to the live API.
 
 ## Catalog
 

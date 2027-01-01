@@ -2,12 +2,12 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 
 export interface Task {
-  id: number | string;
+  id: string;
   name: string;
 }
 
-// Replace this path with your MockAPI tasks URL to persist edits online.
-export const tasksUrl = "/api/angular-05/tasks";
+export const tasksUrl =
+  "https://6b37ec5e8c3b7c24131979bd.mockapi.io/api/v1/tasks";
 
 @Injectable()
 export class TasksService {

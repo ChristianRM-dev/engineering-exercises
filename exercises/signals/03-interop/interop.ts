@@ -9,6 +9,7 @@ import { delay, of, switchMap } from "rxjs";
 })
 export class Exercise {
   query = signal("");
+  // Angular tears down this subscription with the component.
   result = toSignal(
     // Run the query through RxJS and expose the latest result as a signal.
     toObservable(this.query).pipe(

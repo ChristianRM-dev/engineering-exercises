@@ -13,6 +13,8 @@ export class Exercise {
   private readonly directory = inject(DirectoryService);
   private readonly reload = new Subject<void>();
 
+  // Each GET completes, but the retry stream stays open.
+  // toSignal unsubscribes when Angular destroys this component.
   readonly directoryState = toSignal(
     this.reload.pipe(
       // Trigger the first load before any retry clicks.

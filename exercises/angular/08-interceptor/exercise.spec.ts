@@ -1,3 +1,4 @@
+import { usersUrl } from "./services/directory.service";
 import { HttpClient } from "@angular/common/http";
 import { TestBed } from "@angular/core/testing";
 import { expect, it } from "vitest";
@@ -17,16 +18,16 @@ it("Mark internal requests", async () => {
   fixture.detectChanges();
   const http = TestBed.inject(HttpTestingController);
   app.load();
-  const req = http.expectOne("/api/angular-08/users");
+  const req = http.expectOne(usersUrl);
   expect(req.request.headers.get("X-Client")).toBe("dashboard");
   expect(app.result()).toBe("Loading");
   req.flush([]);
   expect(app.result()).toBe("No users");
   app.load();
-  http.expectOne("/api/angular-08/users").error(new ProgressEvent("error"));
+  http.expectOne(usersUrl).error(new ProgressEvent("error"));
   expect(app.result()).toBe("Offline");
   app.load();
-  http.expectOne("/api/angular-08/users").flush([{ id: 1, name: "Ada" }]);
+  http.expectOne(usersUrl).flush([{ id: "1", name: "Ada" }]);
   expect(app.result()).toBe("Loaded");
   const client = TestBed.inject(HttpClient);
 
@@ -40,8 +41,8 @@ it("Mark internal requests", async () => {
 it("leaves directory calls from other exercises unmarked", () => {
   TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
   const http = TestBed.inject(HttpTestingController);
-  TestBed.inject(HttpClient).get("/api/angular-01/users").subscribe();
-  const request = http.expectOne("/api/angular-01/users");
+  TestBed.inject(HttpClient).get(usersUrl).subscribe();
+  const request = http.expectOne(usersUrl);
   expect(request.request.headers.has("X-Client")).toBe(false);
   request.flush([]);
   http.verify();

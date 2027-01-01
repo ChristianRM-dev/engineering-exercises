@@ -5,7 +5,7 @@ const files = execFileSync("git", ["ls-files"], { encoding: "utf8" })
   .trim()
   .split("\n")
   .filter((path) =>
-    /^(src\/|proxy.conf.json$|docs\/authoring.md$|scripts\/.*\.cjs$|exercises\/|scripts\/(catalog|validate)\.mjs$|README.md$|package(-lock)?\.json$|angular.json$|tsconfig.*\.json$|vitest.config.ts$|\.stackblitzrc$)/.test(
+    /^(src\/|docs\/authoring.md$|exercises\/|scripts\/(catalog|validate)\.mjs$|README.md$|package(-lock)?\.json$|angular.json$|tsconfig.*\.json$|vitest.config.ts$|\.stackblitzrc$)/.test(
       path,
     ),
   );

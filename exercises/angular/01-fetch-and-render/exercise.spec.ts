@@ -1,3 +1,4 @@
+import { usersUrl } from "./services/directory.service";
 import { TestBed } from "@angular/core/testing";
 import { expect, it } from "vitest";
 import { Exercise } from "./fetch-and-render";
@@ -14,7 +15,7 @@ it("Fetch the team directory", async () => {
   const app = fixture.componentInstance;
   fixture.detectChanges();
   const http = TestBed.inject(HttpTestingController);
-  http.expectOne("/api/angular-01/users").flush([{ id: 1, name: "Ada" }]);
+  http.expectOne(usersUrl).flush([{ id: "1", name: "Ada" }]);
   fixture.detectChanges();
   expect(fixture.nativeElement.textContent).toContain("Ada");
   http.verify();
@@ -24,7 +25,7 @@ it("recovers from an error and distinguishes empty results from loading", () => 
   TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
   const fixture = TestBed.createComponent(Exercise);
   const http = TestBed.inject(HttpTestingController);
-  const url = "/api/angular-01/users";
+  const url = usersUrl;
   const view = () => {
     fixture.detectChanges();
     return fixture.nativeElement.textContent;
@@ -41,9 +42,7 @@ it("recovers from an error and distinguishes empty results from loading", () => 
 it("cancels the pending request when the component is destroyed", () => {
   TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
   const fixture = TestBed.createComponent(Exercise);
-  const req = TestBed.inject(HttpTestingController).expectOne(
-    "/api/angular-01/users",
-  );
+  const req = TestBed.inject(HttpTestingController).expectOne(usersUrl);
   fixture.destroy();
   expect(req.cancelled).toBe(true);
 });

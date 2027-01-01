@@ -3,12 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node scripts/catalog.mjs && node scripts/start.cjs",
+    "start": "node scripts/catalog.mjs && ng serve",
     "build": "node scripts/catalog.mjs && ng build",
     "check": "node scripts/catalog.mjs && tsc --noEmit",
     "test": "node scripts/catalog.mjs && ng test --watch=false",
-    "validate": "node scripts/validate.mjs && npm run check && npm run build && npm test",
-    "api": "node scripts/api.cjs"
+    "validate": "node scripts/validate.mjs && npm run check && npm run build && npm test"
   },
   "dependencies": {
     "@angular/build": "20.3.15",
@@ -31,8 +30,5 @@
     "tslib": "2.8.1",
     "typescript": "5.9.3",
     "vitest": "3.2.6"
-  },
-  "devDependencies": {
-    "json-server": "0.17.4"
   }
 }

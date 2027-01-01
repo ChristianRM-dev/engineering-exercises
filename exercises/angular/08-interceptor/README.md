@@ -15,7 +15,7 @@ Support must identify requests from the dashboard.
 
 ## Review
 
-- Implement a functional interceptor that adds X-Client with value dashboard only for /api/angular-08/users.
+- Implement a functional interceptor that adds X-Client with value dashboard only for opted-in requests to the MockAPI users collection.
 - The directory request carries the header and external requests remain unchanged.
 
 ## Files

@@ -15,7 +15,7 @@ A shared team panel must recover from outages.
 
 ## Review
 
-- Handle load actions with an effect and dispatch success or failure for /api/ngrx-03/users.
+- Handle load actions with an effect and dispatch success or failure for the MockAPI users collection.
 - Show Loading immediately, Offline on failure and Ada after a successful retry.
 
 ## Files

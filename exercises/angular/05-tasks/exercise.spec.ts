@@ -11,14 +11,14 @@ it("applies confirmed changes by server ID and handles failures", () => {
   const app = TestBed.createComponent(Exercise).componentInstance;
   const http = TestBed.inject(HttpTestingController);
   const url = tasksUrl;
-  http.expectOne({ method: "GET", url }).flush([{ id: 1, name: "Review" }]);
+  http.expectOne({ method: "GET", url }).flush([{ id: "1", name: "Review" }]);
   app.add(" ");
   http.expectNone(url);
   app.add(" Ship ");
   const create = http.expectOne({ method: "POST", url });
   expect(create.request.body).toEqual({ name: "Ship" });
   create.flush({ id: "7", name: "Ship" });
-  app.remove(1);
+  app.remove("1");
   http.expectOne({ method: "DELETE", url: url + "/1" }).flush({});
   app.rename("7", "Pack");
   const edit = http.expectOne({ method: "PATCH", url: url + "/7" });

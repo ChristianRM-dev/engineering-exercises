@@ -13,6 +13,7 @@ import { catalog } from "./catalog.generated";
 export class App {
   private router = inject(Router);
   // Read the final URL after redirects so the menu follows navigation.
+  // toSignal also handles cleanup for long-lived router events.
   private segments = toSignal(
     this.router.events.pipe(
       filter((e) => e instanceof NavigationEnd),
