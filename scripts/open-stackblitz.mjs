@@ -13,7 +13,7 @@ const fields = {
   "project[template]": "node",
   "project[title]": "Engineering Exercises",
   "project[description]":
-    "Choose a topic and review one of 40 frontend examples.",
+    "Choose a topic and review one of 41 frontend examples.",
 };
 for (const path of files) {
   fields["project[files][" + path + "]"] = readFileSync(path, "utf8");
@@ -25,7 +25,7 @@ const escape = (value) =>
     .replaceAll('"', "&quot;");
 writeFileSync(
   "Open-StackBlitz.html",
-  '<!doctype html><meta charset=utf-8><title>Engineering Exercises</title><form method="post" action="https://stackblitz.com/run?file=exercises/angular/01-fetch-and-render/fetch-and-render.ts"><button>Open all 40 exercises in StackBlitz</button>' +
+  '<!doctype html><meta charset=utf-8><title>Engineering Exercises</title><form method="post" action="https://stackblitz.com/run?file=exercises/angular/01-fetch-and-render/fetch-and-render.ts"><button>Open all 41 exercises in StackBlitz</button>' +
     Object.entries(fields)
       .map(
         ([key, val]) =>

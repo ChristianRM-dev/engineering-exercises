@@ -17,7 +17,7 @@ for (const [, id, title, path, category] of read("README.md").matchAll(
     `{...${JSON.stringify({ id, title, category, file, brief })},load:()=>import('../${module}')}`,
   );
 }
-if (entries.length < 40) throw Error("Incomplete catalog");
+if (entries.length < 41) throw Error("Incomplete catalog");
 writeFileSync(
   "src/catalog.generated.ts",
   '// Generated from the review notes by scripts/catalog.mjs.\nimport type {Entry} from "./entry";\nexport const catalog: Entry[] = [\n' +

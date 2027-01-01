@@ -1,0 +1,29 @@
+<h1>Search and paginate users</h1>
+<form (submit)="$event.preventDefault(); search(query.value)">
+  <label>Name <input type="search" #query placeholder="Try name 1" /></label>
+  <button [disabled]="status() === 'loading'">Search</button>
+</form>
+
+@switch (status()) {
+  @case ("loading") {
+    <p role="status">Loading…</p>
+  }
+  @case ("error") {
+    <p role="alert">Could not load users.</p>
+    <button (click)="load(page())">Retry</button>
+  }
+  @case ("ready") {
+    @for (user of rows(); track user.id) {
+      <p>{{ user.name }}</p>
+    } @empty {
+      <p>{{ page() === 1 ? "No matches" : "No more users" }}</p>
+    }
+    <button (click)="load(page() - 1)" [disabled]="page() === 1">
+      Previous
+    </button>
+    <span>Page {{ page() }}</span>
+    <button (click)="load(page() + 1)" [disabled]="rows().length < pageSize">
+      Next
+    </button>
+  }
+}

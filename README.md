@@ -1,6 +1,6 @@
 # Engineering exercises
 
-Review 40 frontend examples in one Angular 20 application. Choose a topic and exercise in the preview. The path above the example points to its implementation.
+Review 41 frontend examples in one Angular 20 application. Choose a topic and exercise in the preview. The path above the example points to its implementation.
 
 ## Run the app
 
@@ -42,6 +42,7 @@ Priority is an editorial estimate. P0 covers broadly useful topics, P1 targets e
 | angular-08 | [Mark internal requests](exercises/angular/08-interceptor/) | angular | P1 | Medium | Standard (15–25 min) | [Code](exercises/angular/08-interceptor/interceptor.ts) | [Tests](exercises/angular/08-interceptor/exercise.spec.ts) |
 | angular-09 | [Protect lazy reports](exercises/angular/09-routes/) | angular | P1 | Medium | Standard (15–25 min) | [Code](exercises/angular/09-routes/routes.ts) | [Tests](exercises/angular/09-routes/exercise.spec.ts) |
 | angular-10 | [Build a score control](exercises/angular/10-control/) | angular | P1 | Hard | Advanced (30–45 min) | [Code](exercises/angular/10-control/control.ts) | [Tests](exercises/angular/10-control/exercise.spec.ts) |
+| angular-11 | [Search and paginate users](exercises/angular/11-paged-directory/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/11-paged-directory/paged-directory.ts) | [Tests](exercises/angular/11-paged-directory/exercise.spec.ts) |
 | rxjs-01 | [Debounce product search](exercises/rxjs/01-search/) | rxjs | P0 | Medium | Standard (15–25 min) | [Code](exercises/rxjs/01-search/search.ts) | [Tests](exercises/rxjs/01-search/exercise.spec.ts) |
 | rxjs-02 | [Combine dashboard requests](exercises/rxjs/02-dashboard/) | rxjs | P0 | Medium | Standard (15–25 min) | [Code](exercises/rxjs/02-dashboard/dashboard.ts) | [Tests](exercises/rxjs/02-dashboard/exercise.spec.ts) |
 | rxjs-03 | [Choose a flattening operator](exercises/rxjs/03-concurrency/) | rxjs | P0 | Hard | Advanced (30–45 min) | [Code](exercises/rxjs/03-concurrency/concurrency.ts) | [Tests](exercises/rxjs/03-concurrency/exercise.spec.ts) |
@@ -88,6 +89,7 @@ Priority is an editorial estimate. P0 covers broadly useful topics, P1 targets e
 - [ ] [typescript-03 · Model report states](exercises/typescript/03-states/)
 - [ ] [typescript-04 · Product update contracts](exercises/typescript/04-patch/)
 - [ ] [angular-03 · Filter inventory](exercises/angular/03-catalog/)
+- [ ] [angular-11 · Search and paginate users](exercises/angular/11-paged-directory/)
 - [ ] [angular-04 · Validate an invitation](exercises/angular/04-registration/)
 - [ ] [angular-05 · Task CRUD](exercises/angular/05-tasks/)
 - [ ] [signals-02 · Cart totals](exercises/signals/02-cart/)
