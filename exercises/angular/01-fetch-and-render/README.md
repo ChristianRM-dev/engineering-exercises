@@ -16,7 +16,7 @@ Support needs a directory on page load.
 ## Review
 
 - Request the MockAPI users collection once with HttpClient and render names keyed by ID.
-- Show loading, names, an empty list message or an error with retry.
+- Use toSignal with an empty initial list. See angular-02 for request states and retries.
 
 ## Files
 
@@ -28,6 +28,6 @@ Support needs a directory on page load.
 
 ## Follow-up Interview Questions
 
-- Why is there no manual unsubscribe? Each GET completes, but the retry stream stays active. By default, [toSignal](https://angular.dev/ecosystem/rxjs-interop) subscribes immediately and uses the component’s DestroyRef to unsubscribe on destruction. This also cancels any pending HTTP request. See the cancellation test in [exercise.spec.ts](exercise.spec.ts).
+- Why is there no manual unsubscribe? A GET normally completes after its response. By default, [toSignal](https://angular.dev/ecosystem/rxjs-interop) subscribes immediately and uses the component’s DestroyRef to unsubscribe on destruction. This also cancels any pending HTTP request. See the cancellation test in [exercise.spec.ts](exercise.spec.ts).
 - What happens if two views subscribe to the same HTTP observable?
-- How would you preserve focus when the list refreshes?
+- Why can’t an empty initial list distinguish loading from an empty response? Compare [angular-02](../02-request-states/).

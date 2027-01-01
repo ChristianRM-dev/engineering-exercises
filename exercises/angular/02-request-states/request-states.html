@@ -1,0 +1,18 @@
+<h1>HTTP request states (advanced)</h1>
+@let state = directoryState();
+@switch (state.status) {
+  @case ("loading") {
+    <p role="status">Loading…</p>
+  }
+  @case ("error") {
+    <p role="alert">Could not load users.</p>
+    <button (click)="retry()">Retry</button>
+  }
+  @case ("ready") {
+    @for (user of state.users; track user.id) {
+      <p>{{ user.name }}</p>
+    } @empty {
+      <p>No users</p>
+    }
+  }
+}

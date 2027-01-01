@@ -47,7 +47,7 @@ for (const file of briefs) {
   if (!globSync(dir + "/*.spec.ts").length)
     throw Error("Missing tests for " + id);
 }
-if (ids.size < 39 || globSync("exercises/**/package.json").length)
+if (ids.size < 40 || globSync("exercises/**/package.json").length)
   throw Error("Expected one workspace and a complete catalog");
 for (const file of ["README.md", ...briefs])
   for (const [, link] of read(file).matchAll(/\]\(([^)]+)\)/g))
