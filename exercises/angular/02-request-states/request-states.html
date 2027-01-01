@@ -1,7 +1,0 @@
-<h1>Directory request states</h1>
-<p>{{ state() }}</p>
-@if (state() === "Retry") {
-<button (click)="load()">Retry</button>
-} @for (user of users(); track user.id) {
-<p>{{ user.name }}</p>
-}

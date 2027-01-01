@@ -13,10 +13,15 @@ export class Exercise {
   private readonly destroyRef = inject(DestroyRef);
   data = signal("");
   load() {
+    this.data.set("Loading");
     this.directory
       .users()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((v) => this.data.set(JSON.stringify(v)));
+      .subscribe({
+        next: (rows) =>
+          this.data.set(rows.length ? JSON.stringify(rows) : "No users"),
+        error: () => this.data.set("Offline"),
+      });
   }
   refresh() {
     // Discard the saved response before requesting fresh data.

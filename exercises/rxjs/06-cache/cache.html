@@ -1,3 +1,6 @@
 <h1>Share directory requests</h1>
-<button (click)="load()">Load</button
-><button (click)="refresh()">Refresh</button>{{ data() }}
+<button [disabled]="data() === 'Loading'" (click)="load()">
+  {{ data() === "Offline" ? "Retry" : "Load" }}
+</button>
+<button [disabled]="data() === 'Loading'" (click)="refresh()">Refresh</button>
+<p role="status">{{ data() }}</p>

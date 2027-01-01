@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, DestroyRef, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { DirectoryService } from "./services/directory.service";
 
@@ -12,12 +12,18 @@ export class Exercise {
   // Keep this state until the request succeeds or fails.
   text = signal("Loading");
   private readonly directory = inject(DirectoryService);
+  private readonly destroyRef = inject(DestroyRef);
   constructor() {
+    this.load();
+  }
+  load() {
+    this.text.set("Loading");
     this.directory
       .names()
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (v) => this.text.set(v.join(", ")),
+        next: (rows) =>
+          this.text.set(rows.length ? rows.join(", ") : "No users"),
         error: () => this.text.set("Offline"),
       });
   }

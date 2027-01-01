@@ -1,2 +1,5 @@
 <h1>Test the directory</h1>
-{{ text() }}
+@if (text() === "Offline") {
+  <button (click)="load()">Retry</button>
+}
+<p role="status">{{ text() }}</p>

@@ -16,7 +16,7 @@ Support needs a directory on page load.
 ## Review
 
 - Request /api/angular-01/users once with HttpClient and render names keyed by ID.
-- Ada appears before Lin. An empty response leaves no rows.
+- Show loading, names, an empty list message or an error with retry.
 
 ## Files
 

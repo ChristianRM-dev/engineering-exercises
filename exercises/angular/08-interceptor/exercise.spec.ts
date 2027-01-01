@@ -19,7 +19,15 @@ it("Mark internal requests", async () => {
   app.load();
   const req = http.expectOne("/api/angular-08/users");
   expect(req.request.headers.get("X-Client")).toBe("dashboard");
+  expect(app.result()).toBe("Loading");
   req.flush([]);
+  expect(app.result()).toBe("No users");
+  app.load();
+  http.expectOne("/api/angular-08/users").error(new ProgressEvent("error"));
+  expect(app.result()).toBe("Offline");
+  app.load();
+  http.expectOne("/api/angular-08/users").flush([{ id: 1, name: "Ada" }]);
+  expect(app.result()).toBe("Loaded");
   const client = TestBed.inject(HttpClient);
 
   client.get("https://example.org").subscribe();

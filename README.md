@@ -1,6 +1,6 @@
 # Engineering exercises
 
-Review 40 frontend examples in one Angular 20 application. Choose a topic and exercise in the preview. The path above the example points to its implementation.
+Review 39 frontend examples in one Angular 20 application. Choose a topic and exercise in the preview. The path above the example points to its implementation.
 
 ## Run the app
 
@@ -34,7 +34,6 @@ Priority is an editorial estimate. P0 covers broadly useful topics, P1 targets e
 |---|---|---|---|---|---|---|---|
 | angular-01 | [Fetch the team directory](exercises/angular/01-fetch-and-render/) | angular | P0 | Easy | Quick (5–10 min) | [Code](exercises/angular/01-fetch-and-render/fetch-and-render.ts) | [Tests](exercises/angular/01-fetch-and-render/exercise.spec.ts) |
 | angular-06 | [Select a task](exercises/angular/06-components/) | angular | P0 | Easy | Quick (5–10 min) | [Code](exercises/angular/06-components/components.ts) | [Tests](exercises/angular/06-components/exercise.spec.ts) |
-| angular-02 | [Directory request states](exercises/angular/02-request-states/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/02-request-states/request-states.ts) | [Tests](exercises/angular/02-request-states/exercise.spec.ts) |
 | angular-03 | [Filter inventory](exercises/angular/03-catalog/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/03-catalog/catalog.ts) | [Tests](exercises/angular/03-catalog/exercise.spec.ts) |
 | angular-04 | [Validate an invitation](exercises/angular/04-registration/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/04-registration/registration.ts) | [Tests](exercises/angular/04-registration/exercise.spec.ts) |
 | angular-05 | [Task CRUD](exercises/angular/05-tasks/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/05-tasks/tasks.ts) | [Tests](exercises/angular/05-tasks/exercise.spec.ts) |
@@ -86,7 +85,6 @@ Priority is an editorial estimate. P0 covers broadly useful topics, P1 targets e
 - [ ] [javascript-04 · Partial dashboard failures](exercises/javascript/04-resources/)
 - [ ] [typescript-03 · Model report states](exercises/typescript/03-states/)
 - [ ] [typescript-04 · Product update contracts](exercises/typescript/04-patch/)
-- [ ] [angular-02 · Directory request states](exercises/angular/02-request-states/)
 - [ ] [angular-03 · Filter inventory](exercises/angular/03-catalog/)
 - [ ] [angular-04 · Validate an invitation](exercises/angular/04-registration/)
 - [ ] [angular-05 · Task CRUD](exercises/angular/05-tasks/)
@@ -120,7 +118,7 @@ Priority is an editorial estimate. P0 covers broadly useful topics, P1 targets e
 
 Work through each row in order. Finish by discussing failure modes and how you would test them.
 
-- [ ] **Angular fundamentals** — [angular-01](exercises/angular/01-fetch-and-render/), [angular-02](exercises/angular/02-request-states/), [angular-06](exercises/angular/06-components/), [angular-04](exercises/angular/04-registration/), [angular-05](exercises/angular/05-tasks/), [testing-01](exercises/testing/01-directory/)
+- [ ] **Angular fundamentals** — [angular-01](exercises/angular/01-fetch-and-render/), [angular-06](exercises/angular/06-components/), [angular-04](exercises/angular/04-registration/), [angular-05](exercises/angular/05-tasks/), [testing-01](exercises/testing/01-directory/)
 - [ ] **RxJS** — [rxjs-01](exercises/rxjs/01-search/), [rxjs-02](exercises/rxjs/02-dashboard/), [rxjs-03](exercises/rxjs/03-concurrency/), [rxjs-06](exercises/rxjs/06-cache/), [testing-02](exercises/testing/02-marble/)
 - [ ] **Signals** — [signals-01](exercises/signals/01-stock/), [signals-02](exercises/signals/02-cart/), [signals-03](exercises/signals/03-interop/)
 - [ ] **NgRx** — [ngrx-01](exercises/ngrx/01-signal-store/), [ngrx-02](exercises/ngrx/02-classic/), [ngrx-03](exercises/ngrx/03-effects/), [ngrx-04](exercises/ngrx/04-entities/)

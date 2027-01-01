@@ -13,10 +13,14 @@ export class Exercise {
   private readonly directory = inject(DirectoryService);
   private readonly destroyRef = inject(DestroyRef);
   load() {
+    this.result.set("Loading");
     // The interceptor adds the header outside the component.
     this.directory
       .users()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => this.result.set("Loaded"));
+      .subscribe({
+        next: (rows) => this.result.set(rows.length ? "Loaded" : "No users"),
+        error: () => this.result.set("Offline"),
+      });
   }
 }

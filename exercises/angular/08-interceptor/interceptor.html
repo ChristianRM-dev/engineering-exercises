@@ -1,2 +1,5 @@
 <h1>Mark internal requests</h1>
-<button (click)="load()">Load</button>{{ result() }}
+<button [disabled]="result() === 'Loading'" (click)="load()">
+  {{ result() === "Offline" ? "Retry" : "Load" }}
+</button>
+<p role="status">{{ result() }}</p>

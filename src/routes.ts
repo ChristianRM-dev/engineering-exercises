@@ -27,4 +27,10 @@ export const routes: Routes = catalog.map((entry) => ({
     ];
   },
 }));
+// Keep old bookmarks after merging request states into the directory.
+routes.push({
+  path: "angular-02",
+  redirectTo: "angular-01",
+  pathMatch: "full",
+});
 routes.push({ path: "**", redirectTo: catalog[0].id });

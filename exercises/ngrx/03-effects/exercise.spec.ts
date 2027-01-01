@@ -22,4 +22,8 @@ it("Load users with Effects", async () => {
   app.load();
   http.expectOne("/api/ngrx-03/users").flush([{ id: 1, name: "Ada" }]);
   expect(app.status()).toBe("Ada");
+  app.load();
+  http.expectOne("/api/ngrx-03/users").flush([]);
+  expect(app.status()).toBe("No users");
+  http.verify();
 });

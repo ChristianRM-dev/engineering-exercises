@@ -28,7 +28,7 @@ export class Exercise {
         this.tasks.update((rows) => [...rows, task]),
       );
   }
-  rename(id: number, name: string) {
+  rename(id: Task["id"], name: string) {
     if (name.trim())
       this.request(this.service.rename(id, name.trim()), (task) =>
         this.tasks.update((rows) =>
@@ -36,7 +36,7 @@ export class Exercise {
         ),
       );
   }
-  remove(id: number) {
+  remove(id: Task["id"]) {
     this.request(this.service.remove(id), () =>
       this.tasks.update((rows) => rows.filter((row) => row.id !== id)),
     );

@@ -1,6 +1,12 @@
 <h1>Task CRUD</h1>
-@if(error()){
-<p role="alert">{{error()}} <button (click)="load()">Reload</button></p>
+@if (error()) {
+  <p role="alert">{{ error() }} <button (click)="load()">Reload</button></p>
+}
+@if (pending()) {
+  <p role="status">Request in progress…</p>
+}
+@if (!pending() && !error() && !tasks().length) {
+  <p>No tasks</p>
 }
 <fieldset [disabled]="pending()">
   <legend>Tasks</legend>
@@ -10,10 +16,12 @@
     Add
   </button>
   @for (t of tasks(); track t.id) {
-  <div>
-    <input #edit [value]="t.name" /><button (click)="rename(t.id, edit.value)">
-      Save</button
-    ><button (click)="remove(t.id)">Delete</button>
-  </div>
+    <div>
+      <input #edit [value]="t.name" /><button
+        (click)="rename(t.id, edit.value)"
+      >
+        Save</button
+      ><button (click)="remove(t.id)">Delete</button>
+    </div>
   }
 </fieldset>
