@@ -8,10 +8,10 @@ An admin invites a colleague.
 
 - Category — angular
 - ID — angular-04
-- Priority — P0
-- Difficulty — Medium
+- Priority — P1
+- Difficulty — Easy
 - Exercise type — Implementation
-- Estimated time — Standard (15–25 min)
+- Estimated time — Quick (5–10 min)
 
 ## Review
 

@@ -1,5 +1,11 @@
 import { Component, DestroyRef, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
 import { Observable, finalize } from "rxjs";
 import { Task, TasksService } from "./services/tasks.service";
 
@@ -7,6 +13,7 @@ import { Task, TasksService } from "./services/tasks.service";
   selector: "angular-05-review",
   templateUrl: "./tasks.html",
   styleUrl: "./tasks.css",
+  imports: [ReactiveFormsModule],
   providers: [TasksService],
 })
 export class Exercise {
@@ -16,26 +23,58 @@ export class Exercise {
   readonly pending = signal(false);
   readonly error = signal("");
 
+  readonly editingId = signal<string | null>(null);
+  readonly form = new FormGroup({
+    name: new FormControl("", {
+      nonNullable: true,
+      validators: [
+        Validators.required,
+        Validators.minLength(3),
+        Validators.maxLength(60),
+      ],
+    }),
+  });
+
   constructor() {
     this.load();
   }
   load() {
     this.request(this.service.list(), (rows) => this.tasks.set(rows));
   }
-  add(name: string) {
-    if (name.trim())
-      this.request(this.service.add(name.trim()), (task) =>
-        this.tasks.update((rows) => [...rows, task]),
-      );
+  edit(task: Task) {
+    this.editingId.set(task.id);
+    this.form.reset({ name: task.name });
   }
-  rename(id: Task["id"], name: string) {
-    if (name.trim())
-      this.request(this.service.rename(id, name.trim()), (task) =>
-        this.tasks.update((rows) =>
-          rows.map((row) => (row.id === id ? task : row)),
-        ),
-      );
+
+  cancel() {
+    this.editingId.set(null);
+    this.form.reset();
   }
+
+  save() {
+    const name = this.form.controls.name;
+    // Validate the same trimmed value that the API receives.
+    name.setValue(name.value.trim());
+    name.markAsTouched();
+    if (this.form.invalid) return;
+
+    const id = this.editingId();
+    const request =
+      id === null
+        ? this.service.add(name.value)
+        : this.service.rename(id, name.value);
+
+    this.request(request, (saved) => {
+      this.tasks.update((rows) =>
+        id === null
+          ? [...rows, saved]
+          : rows.map((row) => (row.id === id ? saved : row)),
+      );
+      // Keep the draft until the server confirms the write.
+      this.cancel();
+    });
+  }
+
   remove(id: Task["id"]) {
     this.request(this.service.remove(id), () =>
       this.tasks.update((rows) => rows.filter((row) => row.id !== id)),

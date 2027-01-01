@@ -1,4 +1,4 @@
-# Task CRUD
+# Task CRUD with Reactive Forms
 
 ## Overview
 
@@ -16,7 +16,7 @@ Reviewers maintain a shared online work queue.
 ## Review
 
 - List tasks and support create, rename and delete by stable ID.
-- Ignore blank names and preserve other rows when editing or removing a task.
+- Use one reactive form for creation and editing. Trim names and require 3–60 characters. Keep the draft on failure.
 
 ## Files
 
@@ -28,5 +28,6 @@ Reviewers maintain a shared online work queue.
 
 ## Follow-up Interview Questions
 
+- Why reset the form only after the server confirms a change?
 - How would you roll back an optimistic deletion?
 - What prevents two users overwriting each other’s edits?

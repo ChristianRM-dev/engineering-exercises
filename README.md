@@ -34,15 +34,15 @@ Priority is an editorial estimate. P0 covers broadly useful topics, P1 targets e
 |---|---|---|---|---|---|---|---|
 | angular-01 | [Fetch the team directory](exercises/angular/01-fetch-and-render/) | angular | P0 | Easy | Quick (5–10 min) | [Code](exercises/angular/01-fetch-and-render/fetch-and-render.ts) | [Tests](exercises/angular/01-fetch-and-render/exercise.spec.ts) |
 | angular-02 | [HTTP request states (advanced)](exercises/angular/02-request-states/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/02-request-states/request-states.ts) | [Tests](exercises/angular/02-request-states/exercise.spec.ts) |
+| angular-11 | [Search and paginate users](exercises/angular/11-paged-directory/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/11-paged-directory/paged-directory.ts) | [Tests](exercises/angular/11-paged-directory/exercise.spec.ts) |
 | angular-06 | [Select a task](exercises/angular/06-components/) | angular | P0 | Easy | Quick (5–10 min) | [Code](exercises/angular/06-components/components.ts) | [Tests](exercises/angular/06-components/exercise.spec.ts) |
 | angular-03 | [Filter inventory](exercises/angular/03-catalog/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/03-catalog/catalog.ts) | [Tests](exercises/angular/03-catalog/exercise.spec.ts) |
-| angular-04 | [Validate an invitation](exercises/angular/04-registration/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/04-registration/registration.ts) | [Tests](exercises/angular/04-registration/exercise.spec.ts) |
-| angular-05 | [Task CRUD](exercises/angular/05-tasks/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/05-tasks/tasks.ts) | [Tests](exercises/angular/05-tasks/exercise.spec.ts) |
+| angular-05 | [Task CRUD with Reactive Forms](exercises/angular/05-tasks/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/05-tasks/tasks.ts) | [Tests](exercises/angular/05-tasks/exercise.spec.ts) |
 | angular-07 | [Repair an OnPush badge](exercises/angular/07-onpush/) | angular | P1 | Easy | Quick (5–10 min) | [Code](exercises/angular/07-onpush/onpush.ts) | [Tests](exercises/angular/07-onpush/exercise.spec.ts) |
 | angular-08 | [Mark internal requests](exercises/angular/08-interceptor/) | angular | P1 | Medium | Standard (15–25 min) | [Code](exercises/angular/08-interceptor/interceptor.ts) | [Tests](exercises/angular/08-interceptor/exercise.spec.ts) |
 | angular-09 | [Protect lazy reports](exercises/angular/09-routes/) | angular | P1 | Medium | Standard (15–25 min) | [Code](exercises/angular/09-routes/routes.ts) | [Tests](exercises/angular/09-routes/exercise.spec.ts) |
 | angular-10 | [Build a score control](exercises/angular/10-control/) | angular | P1 | Hard | Advanced (30–45 min) | [Code](exercises/angular/10-control/control.ts) | [Tests](exercises/angular/10-control/exercise.spec.ts) |
-| angular-11 | [Search and paginate users](exercises/angular/11-paged-directory/) | angular | P0 | Medium | Standard (15–25 min) | [Code](exercises/angular/11-paged-directory/paged-directory.ts) | [Tests](exercises/angular/11-paged-directory/exercise.spec.ts) |
+| angular-04 | [Validate an invitation](exercises/angular/04-registration/) | angular | P1 | Easy | Quick (5–10 min) | [Code](exercises/angular/04-registration/registration.ts) | [Tests](exercises/angular/04-registration/exercise.spec.ts) |
 | rxjs-01 | [Debounce product search](exercises/rxjs/01-search/) | rxjs | P0 | Medium | Standard (15–25 min) | [Code](exercises/rxjs/01-search/search.ts) | [Tests](exercises/rxjs/01-search/exercise.spec.ts) |
 | rxjs-02 | [Combine dashboard requests](exercises/rxjs/02-dashboard/) | rxjs | P0 | Medium | Standard (15–25 min) | [Code](exercises/rxjs/02-dashboard/dashboard.ts) | [Tests](exercises/rxjs/02-dashboard/exercise.spec.ts) |
 | rxjs-03 | [Choose a flattening operator](exercises/rxjs/03-concurrency/) | rxjs | P0 | Hard | Advanced (30–45 min) | [Code](exercises/rxjs/03-concurrency/concurrency.ts) | [Tests](exercises/rxjs/03-concurrency/exercise.spec.ts) |
@@ -82,6 +82,7 @@ Priority is an editorial estimate. P0 covers broadly useful topics, P1 targets e
 - [ ] [typescript-02 · Validate user payloads](exercises/typescript/02-guard/)
 - [ ] [angular-01 · Fetch the team directory](exercises/angular/01-fetch-and-render/)
 - [ ] [angular-02 · HTTP request states (advanced)](exercises/angular/02-request-states/)
+- [ ] [angular-11 · Search and paginate users](exercises/angular/11-paged-directory/)
 - [ ] [angular-06 · Select a task](exercises/angular/06-components/)
 - [ ] [signals-01 · Stock counter](exercises/signals/01-stock/)
 - [ ] [javascript-02 · Debounce autosave](exercises/javascript/02-debounce/)
@@ -89,9 +90,7 @@ Priority is an editorial estimate. P0 covers broadly useful topics, P1 targets e
 - [ ] [typescript-03 · Model report states](exercises/typescript/03-states/)
 - [ ] [typescript-04 · Product update contracts](exercises/typescript/04-patch/)
 - [ ] [angular-03 · Filter inventory](exercises/angular/03-catalog/)
-- [ ] [angular-11 · Search and paginate users](exercises/angular/11-paged-directory/)
-- [ ] [angular-04 · Validate an invitation](exercises/angular/04-registration/)
-- [ ] [angular-05 · Task CRUD](exercises/angular/05-tasks/)
+- [ ] [angular-05 · Task CRUD with Reactive Forms](exercises/angular/05-tasks/)
 - [ ] [signals-02 · Cart totals](exercises/signals/02-cart/)
 - [ ] [signals-03 · Bridge search state](exercises/signals/03-interop/)
 - [ ] [rxjs-01 · Debounce product search](exercises/rxjs/01-search/)
@@ -112,6 +111,7 @@ Priority is an editorial estimate. P0 covers broadly useful topics, P1 targets e
 - [ ] [rxjs-05 · Recover an order lookup](exercises/rxjs/05-recovery/)
 - [ ] [rxjs-06 · Share directory requests](exercises/rxjs/06-cache/)
 - [ ] [angular-10 · Build a score control](exercises/angular/10-control/)
+- [ ] [angular-04 · Validate an invitation](exercises/angular/04-registration/)
 - [ ] [ngrx-03 · Load users with Effects](exercises/ngrx/03-effects/)
 - [ ] [ngrx-04 · Normalize stock items](exercises/ngrx/04-entities/)
 - [ ] [testing-02 · Test overlapping jobs](exercises/testing/02-marble/)
@@ -122,7 +122,7 @@ Priority is an editorial estimate. P0 covers broadly useful topics, P1 targets e
 
 Work through each row in order. Finish by discussing failure modes and how you would test them.
 
-- [ ] **Angular fundamentals** — [angular-01](exercises/angular/01-fetch-and-render/), [angular-02](exercises/angular/02-request-states/), [angular-06](exercises/angular/06-components/), [angular-04](exercises/angular/04-registration/), [angular-05](exercises/angular/05-tasks/), [testing-01](exercises/testing/01-directory/)
+- [ ] **Angular fundamentals** — [angular-01](exercises/angular/01-fetch-and-render/), [angular-02](exercises/angular/02-request-states/), [angular-11](exercises/angular/11-paged-directory/), [angular-06](exercises/angular/06-components/), [angular-05](exercises/angular/05-tasks/), [testing-01](exercises/testing/01-directory/), [angular-04](exercises/angular/04-registration/) (optional)
 - [ ] **RxJS** — [rxjs-01](exercises/rxjs/01-search/), [rxjs-02](exercises/rxjs/02-dashboard/), [rxjs-03](exercises/rxjs/03-concurrency/), [rxjs-06](exercises/rxjs/06-cache/), [testing-02](exercises/testing/02-marble/)
 - [ ] **Signals** — [signals-01](exercises/signals/01-stock/), [signals-02](exercises/signals/02-cart/), [signals-03](exercises/signals/03-interop/)
 - [ ] **NgRx** — [ngrx-01](exercises/ngrx/01-signal-store/), [ngrx-02](exercises/ngrx/02-classic/), [ngrx-03](exercises/ngrx/03-effects/), [ngrx-04](exercises/ngrx/04-entities/)

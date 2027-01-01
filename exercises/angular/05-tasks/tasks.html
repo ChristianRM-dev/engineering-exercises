@@ -1,4 +1,4 @@
-<h1>Task CRUD</h1>
+<h1>Task CRUD with Reactive Forms</h1>
 <p>Changes are public and shared. Use sample data only.</p>
 @if (error()) {
   <p role="alert">{{ error() }} <button (click)="load()">Reload</button></p>
@@ -11,18 +11,36 @@
 }
 <fieldset [disabled]="pending()">
   <legend>Tasks</legend>
-  <input #draft placeholder="New task" /><button
-    (click)="add(draft.value); draft.value = ''"
-  >
-    Add
-  </button>
-  @for (t of tasks(); track t.id) {
+  <form [formGroup]="form" (ngSubmit)="save()">
+    @let name = form.controls.name;
+    <label
+      >Task name <input formControlName="name" aria-describedby="name-error"
+    /></label>
+    <button type="submit">{{ editingId() === null ? "Add" : "Save" }}</button>
+    @if (editingId() !== null) {
+      <button type="button" (click)="cancel()">Cancel</button>
+    }
+    <div id="name-error" aria-live="polite">
+      @if (name.touched && name.invalid) {
+        @if (name.hasError("required")) {
+          Task name is required.
+        } @else if (name.hasError("minlength")) {
+          Enter at least 3 characters.
+        } @else {
+          Enter at most 60 characters.
+        }
+      }
+    </div>
+  </form>
+  @for (task of tasks(); track task.id) {
     <div>
-      <input #edit [value]="t.name" /><button
-        (click)="rename(t.id, edit.value)"
-      >
-        Save</button
-      ><button (click)="remove(t.id)">Delete</button>
+      {{ task.name }}
+      <button (click)="edit(task)" [disabled]="editingId() !== null">
+        Edit
+      </button>
+      <button (click)="remove(task.id)" [disabled]="editingId() !== null">
+        Delete
+      </button>
     </div>
   }
 </fieldset>
